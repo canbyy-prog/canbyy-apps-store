@@ -97,13 +97,15 @@ header {
 .card-head {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
 }
 
 .app-icon {
-  width: 48px;
-  height: 48px;
-  border-radius: 14px;
+  width: 68px;
+  height: 68px;
+  min-width: 68px;
+  min-height: 68px;
+  border-radius: 16px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -111,7 +113,7 @@ header {
   background: #ffffff;
   border: 1px solid var(--border-pink);
   flex-shrink: 0;
-  font-size: 24px;
+  font-size: 30px;
 }
 
 .app-logo-img {
@@ -123,7 +125,7 @@ header {
 
 .card-title h3 {
   margin: 0;
-  font-size: 16px;
+  font-size: 17px;
   font-weight: 800;
   color: var(--text-main);
 }
@@ -317,4 +319,14 @@ header {
   display: flex;
   flex-direction: column;
   gap: 8px;
+}
+
+@media (max-width: 600px) {
+  .app-icon {
+    width: 58px;
+    height: 58px;
+    min-width: 58px;
+    min-height: 58px;
+    font-size: 26px;
+  }
 }
