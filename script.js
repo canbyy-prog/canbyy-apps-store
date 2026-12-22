@@ -390,7 +390,22 @@ document.getElementById('checkout-wa').addEventListener('click', () => {
     '',
     'ㅤ   ── ✧ with love, canbyy  ──'
   ].join('\n');
-
+fetch('https://vzinwqhnjyehnjhwuewg.supabase.co/functions/v1/notify-order', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        apikey: 'sb_publishable_GPT844rOi0vW7K2rlr6sBQ_0yjEU-Km',
+        Authorization: 'Bearer sb_publishable_GPT844rOi0vW7K2rlr6sBQ_0yjEU-Km',
+      },
+      body: JSON.stringify({
+        items: apps,
+        durations,
+        payment_method: 'QRIS',
+        total_amount: total,
+        bill_text: message,
+      }),
+      keepalive: true,
+    }).catch(() => {});
   window.open(`https://wa.me/${ADMIN_WA}?text=${encodeURIComponent(message)}`, '_blank');
 });
 
