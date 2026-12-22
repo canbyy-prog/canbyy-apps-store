@@ -1,456 +1,55 @@
-const ADMIN_WA = '62881036068737';
-const NOTIFY_ORDER_URL = 'https://vzinwqhnjyehnjhwuewg.supabase.co/functions/v1/notify-order';
-const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_GPT844rOi0vW7K2rlr6sBQ_0yjEU-Km';
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Canbyy Apps Store</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>Canbyy Apps Store</h1>
+    <input id="search-input" type="search" placeholder="Cari aplikasi..." />
+    <button id="open-cart" type="button">Keranjang (<span id="cart-count">0</span>)</button>
+  </header>
 
-const PRODUCTS = [
-  {
-    name: 'Netflix',
-    subtitle: 'N3TPL1K • Streaming',
-    icon: '🎬',
-    color: '#ef4444',
-    tiers: {
-      '1P1U': [
-        { label: '1 Hari', price: 5000 },
-        { label: '3 Hari', price: 10000 },
-        { label: '5 Hari', price: 12000 },
-        { label: '7 Hari', price: 15000 },
-        { label: '1 Bulan', price: 40000 },
-        { label: '2 Bulan', price: 73000 },
-        { label: '3 Bulan', price: 110000 }
-      ],
-      '1P2U': [
-        { label: '3 Hari', price: 8000 },
-        { label: '5 Hari', price: 10000 },
-        { label: '7 Hari', price: 13000 },
-        { label: '1 Bulan', price: 28000 },
-        { label: '2 Bulan', price: 49000 },
-        { label: '3 Bulan', price: 67000 }
-      ],
-      'Semiprivate': [
-        { label: '1 Bulan', price: 47000 },
-        { label: '2 Bulan', price: 85000 },
-        { label: '3 Bulan', price: 128000 }
-      ],
-      'Private': [{ label: '1 Bulan', price: 180000 }]
-    }
-  },
-  {
-    name: 'HBO Max',
-    subtitle: 'HB★ M4X • Streaming',
-    icon: '📺',
-    color: '#8b5cf6',
-    tiers: {
-      'Sharing Std 3U': [
-        { label: '1 Hari', price: 5000 },
-        { label: '3 Hari', price: 8000 },
-        { label: '7 Hari', price: 14000 },
-        { label: '1 Bulan', price: 23000 }
-      ],
-      'Sharing Ult': [
-        { label: '1 Hari (8U)', price: 7000 },
-        { label: '3 Hari (8U)', price: 12000 },
-        { label: '7 Hari (8U)', price: 18000 },
-        { label: '1 Bulan (8U)', price: 35000 },
-        { label: '1 Bulan (6U)', price: 40000 }
-      ],
-      'Private Std': [{ label: '1 Bulan', price: 75000 }],
-      'Private Ult': [{ label: '1 Bulan', price: 100000 }]
-    }
-  },
-  {
-    name: 'Amazon Prime',
-    subtitle: 'AMZ PR!M3 • Streaming',
-    icon: '🎞️',
-    color: '#3b82f6',
-    tiers: {
-      'Sharing 4U': [
-        { label: '1 Hari', price: 4000 },
-        { label: '3 Hari', price: 7000 },
-        { label: '7 Hari', price: 12000 },
-        { label: '1 Bulan', price: 15000 }
-      ],
-      'Sharing 2U': [{ label: '1 Bulan', price: 20000 }],
-      'Private': [{ label: '1 Bulan', price: 30000 }]
-    }
-  },
-  {
-    name: 'Quillbot',
-    subtitle: 'QV!LLB★T • Produktivitas',
-    icon: '✍️',
-    color: '#ec4899',
-    tiers: {
-      'Sharing': [{ label: '1 Bulan', price: 20000 }]
-    }
-  },
-  {
-    name: 'Loklok',
-    subtitle: 'L★K LOX • Streaming',
-    icon: '🍿',
-    color: '#f97316',
-    tiers: {
-      'Basic 4U': [{ label: '1 Bulan', price: 27000 }],
-      'Standard 5U': [
-        { label: '7 Hari', price: 15000 },
-        { label: '1 Bulan', price: 25000 }
-      ],
-      'Private Basic': [{ label: '1 Bulan', price: 50000 }]
-    }
-  },
-  {
-    name: 'Viu',
-    subtitle: 'P!U • Streaming',
-    icon: '💛',
-    color: '#eab308',
-    tiers: {
-      'Private Biasa': [
-        { label: '1 Hari', price: 1000 },
-        { label: '3 Hari', price: 3000 },
-        { label: '7 Hari', price: 6000 },
-        { label: '1 Bulan', price: 13000 },
-        { label: '3 Bulan', price: 19000 },
-        { label: '1 Tahun', price: 30000 }
-      ],
-      'Private Antilimit': [
-        { label: '1 Hari', price: 2000 },
-        { label: '3 Hari', price: 4000 },
-        { label: '7 Hari', price: 8000 },
-        { label: '1 Bulan', price: 15000 },
-        { label: '3 Bulan', price: 28000 },
-        { label: '1 Tahun', price: 55000 }
-      ]
-    }
-  },
-  {
-    name: 'YouTube',
-    subtitle: 'YUTUP • Streaming',
-    icon: '▶️',
-    color: '#f43f5e',
-    tiers: {
-      'Famplan': [
-        { label: '1 Bulan', price: 8000 },
-        { label: '2 Bulan', price: 15000 },
-        { label: '3 Bulan', price: 20000 },
-        { label: '4 Bulan', price: 25000 },
-        { label: '6 Bulan', price: 30000 }
-      ],
-      'Indplan': [
-        { label: '1 Bulan (No Renew)', price: 20000 },
-        { label: '3 Bulan (No Renew)', price: 50000 }
-      ],
-      'Mixplan': [
-        { label: '3 Bulan', price: 30000 },
-        { label: '4 Bulan', price: 35000 },
-        { label: '5 Bulan', price: 38000 }
-      ]
-    }
-  },
-  {
-    name: 'Canva',
-    subtitle: 'K@NF4 • Desain',
-    icon: '🎨',
-    color: '#a855f7',
-    tiers: {
-      'Member': [
-        { label: '1 Hari', price: 2000 },
-        { label: '3 Hari', price: 4000 },
-        { label: '7 Hari', price: 6000 }
-      ],
-      'Renew': [
-        { label: '1 Bulan', price: 8000 },
-        { label: '3 Bulan', price: 12000 },
-        { label: '6 Bulan', price: 20000 },
-        { label: '1 Tahun (Gar 6 Bln)', price: 30000 }
-      ]
-    }
-  },
-  {
-    name: 'Spotify',
-    subtitle: 'SPOT! • Musik',
-    icon: '🎧',
-    color: '#db2777',
-    tiers: {
-      'Famplan': [
-        { label: '1 Hari', price: 5000 },
-        { label: '3 Hari', price: 8000 },
-        { label: '7 Hari', price: 13000 },
-        { label: '1 Bulan (Acc Seller)', price: 25000 },
-        { label: '1 Bulan (Acc Cust)', price: 30000 }
-      ],
-      'Indplan': [
-        { label: '1 Bulan', price: 35000 },
-        { label: '2 Bulan', price: 50000 },
-        { label: '3 Bulan', price: 73000 }
-      ]
-    }
-  },
-  {
-    name: 'CapCut',
-    subtitle: 'C4PYUT • Editing',
-    icon: '✂️',
-    color: '#111827',
-    tiers: {
-      'Sharing 2U': [
-        { label: '1 Hari', price: 8000 },
-        { label: '3 Hari', price: 12000 },
-        { label: '7 Hari', price: 17000 },
-        { label: '1 Bulan', price: 30000 }
-      ],
-      'Sharing 3U': [
-        { label: '1 Hari', price: 6000 },
-        { label: '3 Hari', price: 10000 },
-        { label: '7 Hari', price: 15000 }
-      ],
-      'Private': [
-        { label: '1 Hari', price: 10000 },
-        { label: '3 Hari', price: 15000 },
-        { label: '7 Hari', price: 20000 },
-        { label: '1 Bulan', price: 50000 }
-      ]
-    }
-  }
-];
+  <main>
+    <section id="catalog" class="catalog"></section>
+  </main>
 
-const state = PRODUCTS.map((p) => {
-  const firstTier = Object.keys(p.tiers)[0];
-  return { tier: firstTier, durationIdx: 0 };
-});
+  <aside id="cart-drawer" class="cart-drawer hidden">
+    <div class="cart-head">
+      <h2>Keranjang</h2>
+      <button id="close-cart" type="button">✕</button>
+    </div>
 
-let cart = [];
+    <ul id="cart-items" class="cart-items"></ul>
+    <p>Total: <strong id="cart-total">Rp 0</strong></p>
 
-const catalogEl = document.getElementById('catalog');
-const searchInput = document.getElementById('search-input');
-const cartDrawer = document.getElementById('cart-drawer');
-const cartItemsEl = document.getElementById('cart-items');
-const cartCountEl = document.getElementById('cart-count');
-const cartTotalEl = document.getElementById('cart-total');
-const qrisAmountEl = document.getElementById('qris-amount');
+    <div class="qris-box">
+      <p>Nominal QRIS: <strong id="qris-amount">Rp 0</strong></p>
+      <img src="qris.png" alt="QRIS Pembayaran" class="qris-img" />
+    </div>
 
-function formatRupiah(num) {
-  return 'Rp ' + Number(num || 0).toLocaleString('id-ID');
-}
+    <div class="buyer-fields">
+      <label for="buyer-name">Nama</label>
+      <input type="text" id="buyer-name" name="buyer-name" placeholder="Contoh: Yusi" required />
 
-function normalizeWaNumber(raw) {
-  const digits = String(raw || '').replace(/\D/g, '');
-  if (digits.startsWith('0')) return '62' + digits.slice(1);
-  return digits;
-}
+      <label for="buyer-wa">Nomor WA</label>
+      <input type="tel" id="buyer-wa" name="buyer-wa" placeholder="08xxxxxxxxxx" required />
 
-function formatXUsername(raw) {
-  const clean = String(raw || '').trim().replace(/^@+/, '');
-  return clean ? `@${clean}` : '-';
-}
+      <label for="buyer-x">Username X (opsional)</label>
+      <input type="text" id="buyer-x" name="buyer-x" placeholder="@username" />
+    </div>
 
-function getBuyerInput(id) {
-  const el = document.getElementById(id);
-  return el ? el.value.trim() : '';
-}
+    <label class="confirm-row">
+      <input type="checkbox" id="paid-confirm" />
+      <span>Aku sudah scan &amp; bayar QRIS</span>
+    </label>
 
-function renderCatalog() {
-  const query = searchInput.value.trim().toLowerCase();
-  catalogEl.innerHTML = '';
+    <button id="checkout-wa" type="button">Kirim &amp; Konfirmasi WA</button>
+  </aside>
 
-  PRODUCTS.forEach((product, idx) => {
-    const match =
-      product.name.toLowerCase().includes(query) ||
-      product.subtitle.toLowerCase().includes(query);
-    if (!match) return;
-
-    const current = state[idx];
-    const tierNames = Object.keys(product.tiers);
-    const durations = product.tiers[current.tier];
-    const selectedDuration = durations[current.durationIdx] || durations[0];
-
-    const pillsHtml = tierNames
-      .map(
-        (t) =>
-          `<button type="button" class="tier-pill ${
-            t === current.tier ? 'active' : ''
-          }" onclick="selectTier(${idx}, '${t}')">${t}</button>`
-      )
-      .join('');
-
-    const optionsHtml = durations
-      .map(
-        (d, dIdx) =>
-          `<option value="${dIdx}" ${
-            dIdx === current.durationIdx ? 'selected' : ''
-          }>${d.label} — ${formatRupiah(d.price)}</option>`
-      )
-      .join('');
-
-    const card = document.createElement('article');
-    card.className = 'card';
-    card.innerHTML = `
-      <div class="card-head">
-        <div class="app-icon" style="background:${product.color}">${product.icon}</div>
-        <div class="card-title">
-          <h3>${product.name}</h3>
-          <p>${product.subtitle}</p>
-        </div>
-      </div>
-
-      <div>
-        <span class="field-label">Pilih Paket / Tipe:</span>
-        <div class="tier-pills">${pillsHtml}</div>
-      </div>
-
-      <div>
-        <label class="field-label" for="dur-${idx}">Pilih Durasi:</label>
-        <select id="dur-${idx}" class="duration-select" onchange="selectDuration(${idx}, this.value)">
-          ${optionsHtml}
-        </select>
-      </div>
-
-      <div class="card-foot">
-        <div>
-          <div class="price-label">Harga</div>
-          <div class="price-value">${formatRupiah(selectedDuration.price)}</div>
-        </div>
-        <button type="button" class="btn-add" onclick="addToCart(${idx})">+ Tambah</button>
-      </div>
-    `;
-    catalogEl.appendChild(card);
-  });
-}
-
-function selectTier(productIdx, tierName) {
-  state[productIdx].tier = tierName;
-  state[productIdx].durationIdx = 0;
-  renderCatalog();
-}
-
-function selectDuration(productIdx, durationIdx) {
-  state[productIdx].durationIdx = Number(durationIdx);
-  renderCatalog();
-}
-
-function addToCart(productIdx) {
-  const product = PRODUCTS[productIdx];
-  const current = state[productIdx];
-  const duration = product.tiers[current.tier][current.durationIdx];
-
-  cart.push({
-    name: product.name,
-    detail: `${current.tier} • ${duration.label}`,
-    price: duration.price
-  });
-  updateCartUI();
-}
-
-function removeFromCart(index) {
-  cart.splice(index, 1);
-  updateCartUI();
-}
-
-function updateCartUI() {
-  cartCountEl.textContent = cart.length;
-  cartItemsEl.innerHTML = '';
-
-  let total = 0;
-  cart.forEach((item, index) => {
-    total += item.price;
-    const li = document.createElement('li');
-    li.className = 'cart-item';
-    li.innerHTML = `
-      <div>
-        <strong>${item.name}</strong><br />
-        <small>${item.detail} • ${formatRupiah(item.price)}</small>
-      </div>
-      <button type="button" onclick="removeFromCart(${index})" style="background:none;border:none;color:#db2777;font-weight:bold;cursor:pointer;">✕</button>
-    `;
-    cartItemsEl.appendChild(li);
-  });
-
-  const formatted = formatRupiah(total);
-  cartTotalEl.textContent = formatted;
-  qrisAmountEl.textContent = formatted;
-}
-
-searchInput.addEventListener('input', renderCatalog);
-document.getElementById('open-cart').addEventListener('click', () => cartDrawer.classList.remove('hidden'));
-document.getElementById('close-cart').addEventListener('click', () => cartDrawer.classList.add('hidden'));
-
-document.getElementById('checkout-wa').addEventListener('click', async () => {
-  if (cart.length === 0) {
-    alert('Keranjang masih kosong nih!');
-    return;
-  }
-
-  const customerName = getBuyerInput('buyer-name') || getBuyerInput('buyerName');
-  const customerWaRaw = getBuyerInput('buyer-wa') || getBuyerInput('buyerWa');
-  const customerWa = normalizeWaNumber(customerWaRaw);
-  const customerX = formatXUsername(getBuyerInput('buyer-x') || getBuyerInput('buyerX'));
-
-  if (!customerName) {
-    alert('Isi nama kamu dulu ya sebelum lanjut pembayaran!');
-    return;
-  }
-
-  if (customerWa.length < 10) {
-    alert('Isi nomor WA yang valid dulu ya (contoh: 08xxxxxxxxxx)!');
-    return;
-  }
-
-  const paidConfirmEl = document.getElementById('paid-confirm');
-  if (paidConfirmEl && !paidConfirmEl.checked) {
-    alert('Centang dulu kalau kamu sudah scan & bayar QRIS ya!');
-    return;
-  }
-
-  const now = new Date();
-  const dd = String(now.getDate()).padStart(2, '0');
-  const mm = String(now.getMonth() + 1).padStart(2, '0');
-  const yyyy = now.getFullYear();
-  const days = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
-  const tanggalStr = `${dd}/${mm}/${yyyy}ㅤㅤㅤㅤ ㅤㅤ${days[now.getDay()]}`;
-
-  const apps = cart.map((item) => item.name).join(', ');
-  const durations = cart.map((item) => `${item.name}: ${item.detail}`).join(' | ');
-  const total = cart.reduce((sum, item) => sum + item.price, 0);
-
-  const message = [
-    'છㅤ ..   𝐏𝐀𝐘𝐌𝐄𝐍𝐓 𝐁𝐈𝐋𝐋𝐒    ♡    𓏽',
-    '  █ ║ ▌│ █│ ║ ▌║││█ ║ ▌║▌║',
-    '𓄲 🌸 ៶៲៸  pay - pay time 👛  little fairy is ready to pack your order  𓎮  ★ jangan lupa untuk double check nominal ᕱ ⑅  thank you ! 🎀 ᰢ ᪤ 🐰',
-    '════════════════════════════════',
-    `ㅤ${tanggalStr}`,
-    '',
-    ` ⁞  ෆ  ⏤◞  nama     ㅤㅤ : ㅤㅤㅤ[${customerName}]`,
-    ` ⁞  ෆ  ⏤◞  nomor waㅤ  : ㅤㅤㅤ[${customerWa}]`,
-    ` ⁞  ෆ  ⏤◞  username X  : ㅤㅤㅤ[${customerX}]`,
-    ` ⁞  ෆ  ⏤◞  aplikasi ㅤㅤ : ㅤㅤㅤ[${apps}]`,
-    ` ⁞  ෆ  ⏤◞  durasi   ㅤㅤ  : ㅤㅤㅤ[${durations}]`,
-    ' ⁞  ෆ  ⏤◞  method    ㅤ  : ㅤㅤㅤ[QRIS]',
-    ` ⁞  ෆ  ⏤◞  total   ㅤ  ㅤ   : ㅤㅤㅤ[${formatRupiah(total)}]`,
-    '——————————————————————————————————————',
-    "ⓘ ݃  💌  don't forget to send proof of payment ⬫ യ 🍧 ✩ thank you for shopping ♡︬ ⸝⸝  🍓 💬",
-    '',
-    'ㅤ   ── ✧ with love, canbyy  ──'
-  ].join('\n');
-
-  try {
-    await fetch(NOTIFY_ORDER_URL, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        apikey: SUPABASE_PUBLISHABLE_KEY,
-        Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`,
-      },
-      body: JSON.stringify({
-        items: apps,
-        durations,
-        payment_method: 'QRIS',
-        total_amount: total,
-        customer_name: customerName,
-        customer_wa: customerWa,
-        customer_x: customerX,
-        bill_text: message,
-      }),
-      keepalive: true,
-    });
-  } catch (_) {}
-
-  window.open(`https://wa.me/${ADMIN_WA}?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
-});
-
-renderCatalog();
+  <script src="script.js"></script>
+</body>
+</html>
