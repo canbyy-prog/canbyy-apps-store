@@ -610,7 +610,7 @@ function renderCatalog() {
         (t) =>
           `<button type="button" class="tier-pill ${
             t === current.tier ? 'active' : ''
-          }" onclick="selectTier(${idx}, '${t.replace(/'/g, "\\'")}')">${t}</button>`
+          }" data-tier="${t.replace(/"/g, '&quot;')}" onclick="selectTier(${idx}, '${t.replace(/'/g, "\\'")}')">${t}</button>`
       )
       .join('');
 
@@ -625,11 +625,12 @@ function renderCatalog() {
 
     const logoSrc = product.logo ? encodeURI(product.logo) : '';
     const iconHtml = logoSrc
-      ? `<img src="${logoSrc}" alt="${product.name}" class="app-logo-img" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'${product.icon}'}))" />`
+      ? `<img src="${logoSrc}" alt="${product.name}" class="app-logo-img" decoding="sync" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'${product.icon}'}))" />`
       : `<span>${product.icon}</span>`;
 
     const card = document.createElement('article');
     card.className = 'card';
+    card.dataset.productIdx = String(idx);
     card.innerHTML = `
       <div class="card-head">
         <div class="app-icon" style="background:${product.color}">${iconHtml}</div>
@@ -673,20 +674,55 @@ function renderCatalog() {
     const labelCat = activeCategory === 'all' ? 'semua etalase' : activeCategory;
     catalogMetaEl.textContent =
       visibleCount > 0
-        ? `Lagi ready ${visibleCount} apps di ${labelCat} ✨`
+        ? `Lagi mejeng ${visibleCount} apps di ${labelCat} ✨`
         : `Yah, belum nemu yang cocok buat "${query || labelCat}" 🥺`;
+  }
+}
+
+function updateCardUI(productIdx) {
+  const product = PRODUCTS[productIdx];
+  const card = catalogEl ? catalogEl.querySelector(`[data-product-idx="${productIdx}"]`) : null;
+  if (!product || !card) {
+    renderCatalog();
+    return;
+  }
+
+  const current = state[productIdx];
+  const durations = product.tiers[current.tier];
+  const selectedDuration = durations[current.durationIdx] || durations[0];
+
+  card.querySelectorAll('.tier-pill').forEach((btn) => {
+    btn.classList.toggle('active', btn.dataset.tier === current.tier);
+  });
+
+  const selectEl = card.querySelector('.duration-select');
+  if (selectEl) {
+    selectEl.innerHTML = durations
+      .map(
+        (d, dIdx) =>
+          `<option value="${dIdx}" ${
+            dIdx === current.durationIdx ? 'selected' : ''
+          }>${d.label} — ${formatRupiah(d.price)}</option>`
+      )
+      .join('');
+    selectEl.value = String(current.durationIdx);
+  }
+
+  const priceEl = card.querySelector('.price-value');
+  if (priceEl) {
+    priceEl.textContent = formatRupiah(selectedDuration.price);
   }
 }
 
 function selectTier(productIdx, tierName) {
   state[productIdx].tier = tierName;
   state[productIdx].durationIdx = 0;
-  renderCatalog();
+  updateCardUI(productIdx);
 }
 
 function selectDuration(productIdx, durationIdx) {
   state[productIdx].durationIdx = Number(durationIdx);
-  renderCatalog();
+  updateCardUI(productIdx);
 }
 
 function addToCart(productIdx) {
