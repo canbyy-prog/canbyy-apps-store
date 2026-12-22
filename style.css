@@ -5,7 +5,7 @@
   --border-pink: #f5c2dc;
   --border-strong: #f472b6;
   --text-main: #3b1d2e;
-  --text-muted: #83546d;
+  --text-muted: #7c4d66;
   --accent: #db2777;
   --accent-dark: #9d174d;
   --shadow: 0 10px 28px rgba(219, 39, 119, 0.08);
@@ -19,16 +19,19 @@ html,
 body {
   margin: 0;
   padding: 0;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
   background: var(--bg-pink);
   color: var(--text-main);
+  -webkit-font-smoothing: antialiased;
 }
 
 .app-wrap,
 .container {
-  max-width: 1120px;
+  max-width: 1140px;
   margin: 0 auto;
-  padding: 20px 16px 64px;
+  padding: 24px 18px 72px;
 }
 
 .site-header,
@@ -37,8 +40,18 @@ header {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 18px;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.site-header h1,
+header h1 {
+  margin: 0;
+  font-size: clamp(22px, 3vw, 30px);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  color: var(--text-main);
 }
 
 .toolbar,
@@ -47,19 +60,29 @@ header {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 12px;
   margin-bottom: 16px;
 }
 
 .search-input,
 #search-input {
-  flex: 1 1 240px;
-  padding: 10px 14px;
-  border-radius: 12px;
+  flex: 1 1 250px;
+  padding: 11px 15px;
+  border-radius: 13px;
   border: 1px solid var(--border-pink);
   background: var(--surface);
   color: var(--text-main);
+  font-family: inherit;
   font-size: 14px;
+  line-height: 1.4;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.search-input:focus,
+#search-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(219, 39, 119, 0.12);
 }
 
 .category-filters,
@@ -72,21 +95,23 @@ header {
 .catalog-meta,
 #catalog-meta {
   font-size: 13px;
+  font-weight: 600;
   color: var(--text-muted);
-  margin-bottom: 12px;
+  margin-bottom: 14px;
+  letter-spacing: 0.01em;
 }
 
 .catalog-grid,
 #catalog {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(252px, 1fr));
+  gap: 18px;
 }
 
 .card {
   background: var(--surface);
   border: 1px solid var(--border-pink);
-  border-radius: 20px;
+  border-radius: 22px;
   padding: 14px;
   box-shadow: var(--shadow);
   display: flex;
@@ -94,7 +119,7 @@ header {
   gap: 12px;
 }
 
-/* Logo besar di bagian atas kartu (ala fees.my.id) */
+/* Logo besar di bagian atas kartu */
 .card-head {
   display: flex;
   flex-direction: column;
@@ -130,12 +155,16 @@ header {
   margin: 0;
   font-size: 17px;
   font-weight: 800;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
   color: var(--text-main);
 }
 
 .card-title p {
-  margin: 3px 0 0;
+  margin: 4px 0 0;
   font-size: 12px;
+  font-weight: 500;
+  line-height: 1.35;
   color: var(--text-muted);
 }
 
@@ -148,10 +177,12 @@ header {
 .badge {
   display: inline-flex;
   align-items: center;
-  padding: 4px 9px;
+  padding: 4px 10px;
   border-radius: 999px;
   font-size: 11px;
   font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
 }
 
 .badge-sold {
@@ -172,8 +203,9 @@ header {
 
 .field-label {
   display: block;
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 700;
+  letter-spacing: 0.02em;
   color: var(--text-muted);
   margin-bottom: 6px;
 }
@@ -185,14 +217,17 @@ header {
 }
 
 .tier-pill {
-  padding: 6px 10px;
+  padding: 6px 11px;
   border-radius: 999px;
   border: 1px solid var(--border-pink);
   background: var(--surface-soft);
   color: var(--accent-dark);
-  font-size: 12px;
+  font-family: inherit;
+  font-size: 11.5px;
   font-weight: 700;
+  line-height: 1.2;
   cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
 
 .tier-pill.active {
@@ -203,46 +238,70 @@ header {
 
 .duration-select {
   width: 100%;
-  padding: 9px 12px;
+  padding: 10px 12px;
   border-radius: 12px;
   border: 1px solid var(--border-pink);
   background: var(--surface);
   color: var(--text-main);
-  font-size: 13px;
+  font-family: inherit;
+  font-size: 12.5px;
   font-weight: 600;
+  line-height: 1.35;
+  outline: none;
+}
+
+.duration-select:focus {
+  border-color: var(--accent);
 }
 
 .card-foot {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
   margin-top: auto;
-  padding-top: 6px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--border-pink);
 }
 
 .price-label {
   font-size: 11px;
+  font-weight: 600;
   color: var(--text-muted);
+  line-height: 1.2;
 }
 
 .price-value {
-  font-size: 16px;
+  font-size: 16.5px;
   font-weight: 800;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
   color: var(--accent-dark);
+  font-variant-numeric: tabular-nums;
 }
 
 .btn-add,
 .btn-primary,
 #checkout-wa {
-  padding: 10px 14px;
+  padding: 10px 15px;
   border-radius: 12px;
   border: none;
   background: var(--accent);
   color: #ffffff;
+  font-family: inherit;
   font-size: 13px;
   font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
   cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, transform 0.12s ease;
+}
+
+.btn-add:hover,
+.btn-primary:hover,
+#checkout-wa:hover {
+  background: var(--accent-dark);
 }
 
 .btn-add:disabled {
@@ -251,13 +310,15 @@ header {
 }
 
 .cat-chip {
-  padding: 7px 12px;
+  padding: 7px 13px;
   border-radius: 999px;
   border: 1px solid var(--border-pink);
   background: var(--surface);
   color: var(--accent-dark);
+  font-family: inherit;
   font-size: 12px;
   font-weight: 700;
+  line-height: 1.2;
   cursor: pointer;
 }
 
@@ -276,7 +337,7 @@ header {
   background: var(--surface);
   border-left: 1px solid var(--border-pink);
   box-shadow: -12px 0 32px rgba(59, 29, 46, 0.14);
-  padding: 18px;
+  padding: 20px;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -303,14 +364,16 @@ header {
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  padding: 10px 12px;
-  border-radius: 12px;
+  padding: 11px 13px;
+  border-radius: 13px;
   background: var(--surface-soft);
   border: 1px solid var(--border-pink);
+  font-size: 13px;
+  line-height: 1.4;
 }
 
 .qris-box {
-  padding: 12px;
+  padding: 14px;
   border-radius: 14px;
   background: var(--surface-soft);
   border: 1px solid var(--border-pink);
@@ -324,7 +387,68 @@ header {
   gap: 8px;
 }
 
+/* Help desk / kontak WA & X */
+#payment-footer,
+.help-desk {
+  margin-top: 10px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border-pink);
+  text-align: center;
+}
+
+#payment-footer > div:first-child,
+.help-desk-title {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.help-desk-actions,
+#payment-footer > div:last-child {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+#payment-footer a,
+.help-desk a {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border-pink);
+  color: var(--accent-dark);
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+#copy-admin-wa,
+.help-desk button {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: #fce7f3;
+  border: 1px solid var(--border-strong);
+  color: var(--accent-dark);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
 @media (max-width: 600px) {
+  .app-wrap,
+  .container {
+    padding: 16px 12px 64px;
+  }
+
   .catalog-grid,
   #catalog {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -334,10 +458,24 @@ header {
   .card {
     padding: 10px;
     border-radius: 16px;
+    gap: 10px;
   }
 
   .app-icon {
     border-radius: 14px;
     font-size: 40px;
+  }
+
+  .card-title h3 {
+    font-size: 14.5px;
+  }
+
+  .price-value {
+    font-size: 14.5px;
+  }
+
+  .btn-add {
+    padding: 8px 11px;
+    font-size: 12px;
   }
 }
