@@ -50,6 +50,16 @@
       <p class="qris-title">Scan QRIS untuk Bayar</p>
       <img src="qris.png" alt="QRIS Canbyy Apps Store" class="qris-img" />
       <p class="qris-note">Nominal bayar: <strong id="qris-amount">Rp 0</strong></p>
+      <div class="buyer-fields">
+        <label for="buyer-name">Nama</label>
+        <input type="text" id="buyer-name" name="buyer-name" placeholder="Contoh: Yusi" required />
+
+        <label for="buyer-wa">Nomor WA</label>
+        <input type="tel" id="buyer-wa" name="buyer-wa" placeholder="08xxxxxxxxxx" required />
+
+        <label for="buyer-x">Username X (opsional)</label>
+        <input type="text" id="buyer-x" name="buyer-x" placeholder="@username" />
+      </div>
       <label class="confirm-check">
         <input type="checkbox" id="paid-confirm" />
         <span>Aku sudah scan &amp; bayar QRIS</span>
