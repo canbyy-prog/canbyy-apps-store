@@ -13,6 +13,7 @@ const PRODUCTS = [
     sold: 371,
     available: true,
     icon: '🎬',
+    logo: 'Netflix.webp',
     color: '#ef4444',
     tiers: {
       '1P1U': [
@@ -48,6 +49,7 @@ const PRODUCTS = [
     sold: 84,
     available: true,
     icon: '📺',
+    logo: 'HBOMAX.webp',
     color: '#8b5cf6',
     tiers: {
       'Sharing Std': [
@@ -75,6 +77,7 @@ const PRODUCTS = [
     sold: 63,
     available: true,
     icon: '🎞️',
+    logo: 'PRIME VIDEO.png',
     color: '#3b82f6',
     tiers: {
       'Sharing': [
@@ -95,6 +98,7 @@ const PRODUCTS = [
     sold: 41,
     available: true,
     icon: '✍️',
+    logo: 'Quillbot.jpg',
     color: '#ec4899',
     tiers: {
       'Sharing': [{ label: '1 Bulan', price: 20000 }]
@@ -108,6 +112,7 @@ const PRODUCTS = [
     sold: 118,
     available: true,
     icon: '🍿',
+    logo: 'LOKLOK.jpg',
     color: '#f97316',
     tiers: {
       'Basic Sharing (4U)': [{ label: '1 Bulan', price: 27000 }],
@@ -126,6 +131,7 @@ const PRODUCTS = [
     sold: 225,
     available: true,
     icon: '💛',
+    logo: 'VIU.jpg',
     color: '#eab308',
     tiers: {
       'Private Biasa': [
@@ -166,6 +172,7 @@ const PRODUCTS = [
     sold: 194,
     available: true,
     icon: '▶️',
+    logo: 'Youtube.jpg',
     color: '#f43f5e',
     tiers: {
       'Famplan': [
@@ -196,6 +203,7 @@ const PRODUCTS = [
     sold: 275,
     available: true,
     icon: '🎨',
+    logo: 'CANVA.webp',
     color: '#a855f7',
     tiers: {
       'Member (Design +1K)': [
@@ -224,6 +232,7 @@ const PRODUCTS = [
     sold: 38,
     available: true,
     icon: '💌',
+    logo: 'apple music.png',
     color: '#f472b6',
     tiers: {
       'Via iMess': [
@@ -242,6 +251,7 @@ const PRODUCTS = [
     sold: 92,
     available: true,
     icon: '📡',
+    logo: 'WeTV.jpg',
     color: '#ec4899',
     tiers: {
       'Sharing': [
@@ -262,6 +272,7 @@ const PRODUCTS = [
     sold: 162,
     available: true,
     icon: '🎧',
+    logo: 'Spotify.png',
     color: '#db2777',
     tiers: {
       'Famplan': [
@@ -288,6 +299,7 @@ const PRODUCTS = [
     sold: 208,
     available: true,
     icon: '✂️',
+    logo: 'Capcut.png',
     color: '#111827',
     tiers: {
       'Sharing 2U': [
@@ -317,6 +329,7 @@ const PRODUCTS = [
     sold: 77,
     available: true,
     icon: '✨',
+    logo: 'Disney.png',
     color: '#1d4ed8',
     tiers: {
       'Premium Sharing 6U': [
@@ -349,6 +362,7 @@ const PRODUCTS = [
     sold: 54,
     available: true,
     icon: '📽️',
+    logo: 'vidio.png',
     color: '#be185d',
     tiers: {
       'Sharing 2U': [
@@ -371,6 +385,7 @@ const PRODUCTS = [
     sold: 69,
     available: true,
     icon: '🎭',
+    logo: 'iqiyi.png',
     color: '#db2777',
     tiers: {
       'Sharing Standar': [
@@ -396,6 +411,7 @@ const PRODUCTS = [
     sold: 19,
     available: true,
     icon: '🤖',
+    logo: 'claude.png',
     color: '#d97706',
     tiers: {
       'Sharing 3U': [
@@ -596,11 +612,16 @@ function renderCatalog() {
       )
       .join('');
 
+    const logoSrc = product.logo ? encodeURI(product.logo) : '';
+    const iconHtml = logoSrc
+      ? `<img src="${logoSrc}" alt="${product.name}" class="app-logo-img" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'${product.icon}'}))" />`
+      : `<span>${product.icon}</span>`;
+
     const card = document.createElement('article');
     card.className = 'card';
     card.innerHTML = `
       <div class="card-head">
-        <div class="app-icon" style="background:${product.color}">${product.icon}</div>
+        <div class="app-icon" style="background:${product.color}">${iconHtml}</div>
         <div class="card-title">
           <h3>${product.name}</h3>
           <p>${product.subtitle}</p>
