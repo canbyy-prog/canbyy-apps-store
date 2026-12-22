@@ -271,15 +271,14 @@ function renderWaFallback(waUrl) {
     box.id = 'wa-fallback-box';
     box.style.marginTop = '10px';
     box.style.textAlign = 'center';
-    checkoutBtn.parentElement.appendChild(box);
+    checkoutBtn.insertAdjacentElement('afterend', box);
   }
   if (!box) return;
   box.innerHTML = `<a href="${waUrl}" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:10px 14px;border-radius:12px;background:#db2777;color:#fff;font-weight:700;text-decoration:none;font-size:13px;">Buka WhatsApp Manual</a>`;
 }
 
 function renderPaymentFooter() {
-  const host = document.querySelector('.qris-box') || document.querySelector('.drawer-foot');
-  if (!host || document.getElementById('payment-footer')) return;
+  if (document.getElementById('payment-footer')) return;
 
   const waDisplay = ADMIN_WA.startsWith('62')
     ? `+${ADMIN_WA.slice(0, 2)} ${ADMIN_WA.slice(2, 5)}-${ADMIN_WA.slice(5, 9)}-${ADMIN_WA.slice(9)}`
@@ -289,7 +288,7 @@ function renderPaymentFooter() {
   const footer = document.createElement('footer');
   footer.id = 'payment-footer';
   footer.style.cssText =
-    'margin-top:12px;padding:10px 12px;border-radius:14px;background:#fff5fa;border:1px solid #f5c2dc;text-align:center;';
+    'margin-top:10px;padding:10px 12px;border-radius:14px;background:#fff5fa;border:1px solid #f5c2dc;text-align:center;';
   footer.innerHTML = `
     <div style="font-size:11px;font-weight:700;color:#83546d;margin-bottom:6px;">Butuh bantuan pembayaran?</div>
     <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px;">
@@ -297,7 +296,14 @@ function renderPaymentFooter() {
       <a href="https://x.com/${xClean}" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;padding:6px 10px;border-radius:999px;background:#ffffff;border:1px solid #fbcfe8;color:#9d174d;font-size:12px;font-weight:700;text-decoration:none;">X: @${xClean}</a>
     </div>
   `;
-  host.appendChild(footer);
+
+  if (checkoutBtn) {
+    checkoutBtn.insertAdjacentElement('afterend', footer);
+    return;
+  }
+
+  const host = document.querySelector('.drawer-foot') || document.querySelector('.qris-box');
+  if (host) host.appendChild(footer);
 }
 
 function renderCatalog() {
