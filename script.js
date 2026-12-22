@@ -1,5 +1,5 @@
 const ADMIN_WA = '62881036068737';
-const ADMIN_X = 'username_x'; // ganti dengan akun X kamu (tanpa @)
+const ADMIN_X = 'raihning';
 const NOTIFY_ORDER_URL = 'https://vzinwqhnjyehnjhwuewg.supabase.co/functions/v1/notify-order';
 const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_GPT844rOi0vW7K2rlr6sBQ_0yjEU-Km';
 const CART_STORAGE_KEY = 'canbyy_cart_v1';
@@ -11,7 +11,7 @@ const PRODUCTS = [
     category: 'Streaming',
     rating: '5,0',
     sold: 371,
-    stock: 12,
+    available: true,
     icon: '🎬',
     color: '#ef4444',
     tiers: {
@@ -46,7 +46,7 @@ const PRODUCTS = [
     category: 'Streaming',
     rating: '4,9',
     sold: 84,
-    stock: 0,
+    available: true,
     icon: '📺',
     color: '#8b5cf6',
     tiers: {
@@ -73,7 +73,7 @@ const PRODUCTS = [
     category: 'Streaming',
     rating: '4,8',
     sold: 63,
-    stock: 6,
+    available: true,
     icon: '🎞️',
     color: '#3b82f6',
     tiers: {
@@ -93,7 +93,7 @@ const PRODUCTS = [
     category: 'Produktivitas',
     rating: '4,9',
     sold: 41,
-    stock: 5,
+    available: true,
     icon: '✍️',
     color: '#ec4899',
     tiers: {
@@ -106,7 +106,7 @@ const PRODUCTS = [
     category: 'Streaming',
     rating: '4,9',
     sold: 118,
-    stock: 4,
+    available: true,
     icon: '🍿',
     color: '#f97316',
     tiers: {
@@ -124,7 +124,7 @@ const PRODUCTS = [
     category: 'Streaming',
     rating: '5,0',
     sold: 225,
-    stock: 9,
+    available: true,
     icon: '💛',
     color: '#eab308',
     tiers: {
@@ -152,7 +152,7 @@ const PRODUCTS = [
     category: 'Streaming',
     rating: '5,0',
     sold: 194,
-    stock: 15,
+    available: true,
     icon: '▶️',
     color: '#f43f5e',
     tiers: {
@@ -180,7 +180,7 @@ const PRODUCTS = [
     category: 'Desain',
     rating: '5,0',
     sold: 275,
-    stock: 20,
+    available: true,
     icon: '🎨',
     color: '#a855f7',
     tiers: {
@@ -203,7 +203,7 @@ const PRODUCTS = [
     category: 'Musik',
     rating: '4,9',
     sold: 162,
-    stock: 7,
+    available: true,
     icon: '🎧',
     color: '#db2777',
     tiers: {
@@ -227,7 +227,7 @@ const PRODUCTS = [
     category: 'Editing',
     rating: '4,9',
     sold: 208,
-    stock: 3,
+    available: true,
     icon: '✂️',
     color: '#111827',
     tiers: {
@@ -405,10 +405,10 @@ function renderCatalog() {
     const durations = product.tiers[current.tier];
     const selectedDuration = durations[current.durationIdx] || durations[0];
 
-    const isOut = Number(product.stock) <= 0;
-    const stockBadge = isOut
-      ? `<span class="badge badge-out">HABIS</span>`
-      : `<span class="badge badge-stock">Sisa ${product.stock}</span>`;
+    const isAvailable = product.available !== false;
+    const stockBadge = isAvailable
+      ? `<span class="badge badge-stock">Available</span>`
+      : `<span class="badge badge-out">HABIS</span>`;
     const soldBadge = `<span class="badge badge-sold">★ ${product.rating} • ${product.sold} terjual</span>`;
 
     const pillsHtml = tierNames
@@ -462,8 +462,8 @@ function renderCatalog() {
           <div class="price-label">Harga</div>
           <div class="price-value">${formatRupiah(selectedDuration.price)}</div>
         </div>
-        <button type="button" class="btn-add" ${isOut ? 'disabled' : ''} onclick="addToCart(${idx})">${
-      isOut ? 'HABIS' : '+ Tambah'
+        <button type="button" class="btn-add" ${!isAvailable ? 'disabled' : ''} onclick="addToCart(${idx})">${
+      !isAvailable ? 'HABIS' : '+ Tambah'
     }</button>
       </div>
     `;
@@ -492,7 +492,7 @@ function selectDuration(productIdx, durationIdx) {
 
 function addToCart(productIdx) {
   const product = PRODUCTS[productIdx];
-  if (!product || Number(product.stock) <= 0) return;
+  if (!product || product.available === false) return;
 
   const current = state[productIdx];
   const duration = product.tiers[current.tier][current.durationIdx];
