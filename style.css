@@ -76,7 +76,6 @@ header h1 {
   font-size: 14px;
   line-height: 1.4;
   outline: none;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .search-input:focus,
@@ -98,7 +97,6 @@ header h1 {
   font-weight: 600;
   color: var(--text-muted);
   margin-bottom: 14px;
-  letter-spacing: 0.01em;
 }
 
 .catalog-grid,
@@ -129,9 +127,6 @@ header h1 {
 .app-icon {
   width: 100%;
   aspect-ratio: 1 / 1;
-  height: auto;
-  min-width: 0;
-  min-height: 0;
   border-radius: 18px;
   display: flex;
   align-items: center;
@@ -139,7 +134,6 @@ header h1 {
   overflow: hidden;
   background: var(--surface-soft);
   border: 1px solid var(--border-pink);
-  flex-shrink: 0;
   font-size: 56px;
 }
 
@@ -154,16 +148,12 @@ header h1 {
   margin: 0;
   font-size: 17px;
   font-weight: 800;
-  letter-spacing: -0.015em;
-  line-height: 1.25;
   color: var(--text-main);
 }
 
 .card-title p {
   margin: 4px 0 0;
   font-size: 12px;
-  font-weight: 500;
-  line-height: 1.35;
   color: var(--text-muted);
 }
 
@@ -180,8 +170,6 @@ header h1 {
   border-radius: 999px;
   font-size: 11px;
   font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: 0.01em;
 }
 
 .badge-sold {
@@ -204,7 +192,6 @@ header h1 {
   display: block;
   font-size: 11.5px;
   font-weight: 700;
-  letter-spacing: 0.02em;
   color: var(--text-muted);
   margin-bottom: 6px;
 }
@@ -224,9 +211,7 @@ header h1 {
   font-family: inherit;
   font-size: 11.5px;
   font-weight: 700;
-  line-height: 1.2;
   cursor: pointer;
-  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
 
 .tier-pill.active {
@@ -245,12 +230,6 @@ header h1 {
   font-family: inherit;
   font-size: 12.5px;
   font-weight: 600;
-  line-height: 1.35;
-  outline: none;
-}
-
-.duration-select:focus {
-  border-color: var(--accent);
 }
 
 .card-foot {
@@ -265,16 +244,12 @@ header h1 {
 
 .price-label {
   font-size: 11px;
-  font-weight: 600;
   color: var(--text-muted);
-  line-height: 1.2;
 }
 
 .price-value {
   font-size: 16.5px;
   font-weight: 800;
-  letter-spacing: -0.015em;
-  line-height: 1.25;
   color: var(--accent-dark);
   font-variant-numeric: tabular-nums;
 }
@@ -283,18 +258,15 @@ header h1 {
 .btn-primary,
 #checkout-wa {
   width: 100%;
-  padding: 11px 16px;
+  padding: 12px 16px;
   border-radius: 12px;
   border: none;
   background: var(--accent);
   color: #ffffff;
   font-family: inherit;
-  font-size: 13.5px;
+  font-size: 14px;
   font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: 0.01em;
   cursor: pointer;
-  transition: background-color 0.15s ease;
 }
 
 .btn-add {
@@ -324,7 +296,6 @@ header h1 {
   font-family: inherit;
   font-size: 12px;
   font-weight: 700;
-  line-height: 1.2;
   cursor: pointer;
 }
 
@@ -334,40 +305,32 @@ header h1 {
   border-color: var(--accent);
 }
 
-/* Cart Drawer */
+/* Keranjang & Bayar */
+#cart-drawer,
 .cart-drawer {
   position: fixed;
   top: 0;
   right: 0;
   width: min(410px, 100vw);
   height: 100vh;
-  background: var(--surface);
-  border-left: 1px solid var(--border-pink);
-  box-shadow: -12px 0 32px rgba(59, 29, 46, 0.14);
-  padding: 20px;
   display: flex;
   flex-direction: column;
   gap: 12px;
+  padding: 18px;
+  background: var(--surface);
+  border-left: 1px solid var(--border-pink);
+  box-shadow: -12px 0 32px rgba(59, 29, 46, 0.14);
   overflow-y: auto;
   z-index: 999;
 }
 
+#cart-drawer.hidden,
 .cart-drawer.hidden {
-  display: none !important;
+  display: none;
 }
 
-.drawer-head,
-.cart-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid var(--border-pink);
-}
-
-.cart-items,
-#cart-items {
+#cart-items,
+.cart-items {
   list-style: none;
   margin: 0;
   padding: 0;
@@ -386,30 +349,19 @@ header h1 {
   background: var(--surface-soft);
   border: 1px solid var(--border-pink);
   font-size: 13px;
-  line-height: 1.4;
 }
 
-.buyer-form,
-.checkout-form {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.buyer-form label,
-.checkout-form label,
+#cart-drawer label,
 .cart-drawer label {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  font-size: 12px;
+  gap: 5px;
+  font-size: 12.5px;
   font-weight: 700;
   color: var(--text-muted);
 }
 
-.cart-drawer input[type="text"],
-.cart-drawer input[type="tel"],
-.cart-drawer input[type="email"],
+#cart-drawer input:not([type="checkbox"]),
 .cart-drawer input:not([type="checkbox"]) {
   width: 100%;
   padding: 10px 12px;
@@ -418,69 +370,23 @@ header h1 {
   background: var(--surface);
   color: var(--text-main);
   font-family: inherit;
-  font-size: 13px;
-  outline: none;
+  font-size: 13.5px;
 }
 
+#cart-drawer input:not([type="checkbox"]):focus,
 .cart-drawer input:not([type="checkbox"]):focus {
+  outline: none;
   border-color: var(--accent);
   box-shadow: 0 0 0 3px rgba(219, 39, 119, 0.12);
 }
 
-/* Sembunyikan QRIS di luar keranjang agar tidak nongol gede di footer */
-.qris-box,
-.qris-box img,
-img[src*="qris" i],
-img[alt*="qris" i] {
-  display: none !important;
-}
-
-/* Tampilkan QRIS rapi HANYA saat keranjang terbuka */
-.cart-drawer:not(.hidden) .qris-box {
-  display: flex !important;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  padding: 14px;
-  border-radius: 16px;
-  background: var(--surface-soft);
-  border: 1px solid var(--border-pink);
-  text-align: center;
-}
-
-.cart-drawer:not(.hidden) .qris-box img,
-.cart-drawer:not(.hidden) img[src*="qris" i],
-.cart-drawer:not(.hidden) img[alt*="qris" i] {
-  display: block !important;
-  width: 100%;
-  max-width: 220px;
-  height: auto;
-  border-radius: 12px;
-  background: #ffffff;
-  padding: 8px;
-  border: 1px solid var(--border-pink);
-}
-
-.cart-drawer .qris-box p,
-.cart-drawer .qris-box small {
-  margin: 0;
-  color: var(--text-muted);
-  font-size: 12px;
-}
-
-#qris-amount {
-  font-size: 17px;
-  font-weight: 800;
-  color: var(--accent-dark);
-  font-variant-numeric: tabular-nums;
-}
-
 .paid-check,
 .confirm-row {
-  display: flex;
+  display: flex !important;
+  flex-direction: row !important;
   align-items: center;
   gap: 8px;
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 600;
   color: var(--text-main);
   cursor: pointer;
@@ -494,16 +400,36 @@ img[alt*="qris" i] {
   flex-shrink: 0;
 }
 
-.drawer-foot,
-.cart-total-row {
-  margin-top: auto;
+.qris-box {
   display: flex;
   flex-direction: column;
+  align-items: center;
   gap: 8px;
-  padding-top: 8px;
-  border-top: 1px solid var(--border-pink);
+  padding: 14px;
+  border-radius: 16px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border-pink);
+  text-align: center;
 }
 
+.qris-box img {
+  width: 100%;
+  max-width: 240px;
+  height: auto;
+  border-radius: 12px;
+  background: #ffffff;
+  padding: 8px;
+  border: 1px solid var(--border-pink);
+  display: block;
+}
+
+#qris-amount {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--accent-dark);
+}
+
+/* Help desk WA & X */
 #payment-footer,
 .help-desk {
   margin-top: 6px;
@@ -514,15 +440,13 @@ img[alt*="qris" i] {
   text-align: center;
 }
 
-#payment-footer > div:first-child,
-.help-desk-title {
-  font-size: 11.5px;
+#payment-footer > div:first-child {
+  font-size: 12px;
   font-weight: 700;
   color: var(--text-muted);
   margin-bottom: 8px;
 }
 
-.help-desk-actions,
 #payment-footer > div:last-child {
   display: flex;
   flex-wrap: wrap;
@@ -530,8 +454,7 @@ img[alt*="qris" i] {
   gap: 8px;
 }
 
-#payment-footer a,
-.help-desk a {
+#payment-footer a {
   display: inline-flex;
   align-items: center;
   padding: 7px 12px;
@@ -544,8 +467,7 @@ img[alt*="qris" i] {
   text-decoration: none;
 }
 
-#copy-admin-wa,
-.help-desk button {
+#copy-admin-wa {
   display: inline-flex;
   align-items: center;
   padding: 7px 12px;
