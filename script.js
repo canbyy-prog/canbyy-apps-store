@@ -1,6 +1,7 @@
 const ADMIN_WA = '62881036068737';
 const NOTIFY_ORDER_URL = 'https://vzinwqhnjyehnjhwuewg.supabase.co/functions/v1/notify-order';
 const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_GPT844rOi0vW7K2rlr6sBQ_0yjEU-Km';
+const CART_STORAGE_KEY = 'canbyy_cart_v1';
 
 const PRODUCTS = [
   {
@@ -215,7 +216,23 @@ const state = PRODUCTS.map((p) => {
   return { tier: firstTier, durationIdx: 0 };
 });
 
-let cart = [];
+function loadCart() {
+  try {
+    const raw = localStorage.getItem(CART_STORAGE_KEY);
+    const parsed = JSON.parse(raw || '[]');
+    return Array.isArray(parsed) ? parsed : [];
+  } catch (_) {
+    return [];
+  }
+}
+
+function saveCart() {
+  try {
+    localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
+  } catch (_) {}
+}
+
+let cart = loadCart();
 
 const catalogEl = document.getElementById('catalog');
 const searchInput = document.getElementById('search-input');
@@ -260,7 +277,8 @@ function renderWaFallback(waUrl) {
 }
 
 function renderCatalog() {
-  const query = searchInput.value.trim().toLowerCase();
+  if (!catalogEl) return;
+  const query = (searchInput ? searchInput.value : '').trim().toLowerCase();
   catalogEl.innerHTML = '';
 
   PRODUCTS.forEach((product, idx) => {
@@ -348,137 +366,149 @@ function addToCart(productIdx) {
     detail: `${current.tier} • ${duration.label}`,
     price: duration.price
   });
+  saveCart();
   updateCartUI();
 }
 
 function removeFromCart(index) {
   cart.splice(index, 1);
+  saveCart();
   updateCartUI();
 }
 
 function updateCartUI() {
-  cartCountEl.textContent = cart.length;
-  cartItemsEl.innerHTML = '';
+  if (cartCountEl) cartCountEl.textContent = cart.length;
+  if (cartItemsEl) {
+    cartItemsEl.innerHTML = '';
+    cart.forEach((item, index) => {
+      const li = document.createElement('li');
+      li.className = 'cart-item';
+      li.innerHTML = `
+        <div>
+          <strong>${item.name}</strong><br />
+          <small>${item.detail} • ${formatRupiah(item.price)}</small>
+        </div>
+        <button type="button" onclick="removeFromCart(${index})" style="background:none;border:none;color:#db2777;font-weight:bold;cursor:pointer;">✕</button>
+      `;
+      cartItemsEl.appendChild(li);
+    });
+  }
 
-  let total = 0;
-  cart.forEach((item, index) => {
-    total += item.price;
-    const li = document.createElement('li');
-    li.className = 'cart-item';
-    li.innerHTML = `
-      <div>
-        <strong>${item.name}</strong><br />
-        <small>${item.detail} • ${formatRupiah(item.price)}</small>
-      </div>
-      <button type="button" onclick="removeFromCart(${index})" style="background:none;border:none;color:#db2777;font-weight:bold;cursor:pointer;">✕</button>
-    `;
-    cartItemsEl.appendChild(li);
-  });
-
+  const total = cart.reduce((sum, item) => sum + Number(item.price || 0), 0);
   const formatted = formatRupiah(total);
-  cartTotalEl.textContent = formatted;
-  qrisAmountEl.textContent = formatted;
+  if (cartTotalEl) cartTotalEl.textContent = formatted;
+  if (qrisAmountEl) qrisAmountEl.textContent = formatted;
 }
 
-searchInput.addEventListener('input', renderCatalog);
-document.getElementById('open-cart').addEventListener('click', () => cartDrawer.classList.remove('hidden'));
-document.getElementById('close-cart').addEventListener('click', () => cartDrawer.classList.add('hidden'));
+if (searchInput) searchInput.addEventListener('input', renderCatalog);
 
-checkoutBtn.addEventListener('click', () => {
-  if (cart.length === 0) {
-    alert('Keranjang masih kosong nih!');
-    return;
-  }
+const openCartBtn = document.getElementById('open-cart');
+const closeCartBtn = document.getElementById('close-cart');
+if (openCartBtn && cartDrawer) {
+  openCartBtn.addEventListener('click', () => cartDrawer.classList.remove('hidden'));
+}
+if (closeCartBtn && cartDrawer) {
+  closeCartBtn.addEventListener('click', () => cartDrawer.classList.add('hidden'));
+}
 
-  const customerName = getBuyerInput('buyer-name') || getBuyerInput('buyerName');
-  const customerWaRaw = getBuyerInput('buyer-wa') || getBuyerInput('buyerWa');
-  const customerWa = normalizeWaNumber(customerWaRaw);
-  const customerX = formatXUsername(getBuyerInput('buyer-x') || getBuyerInput('buyerX'));
+if (checkoutBtn) {
+  checkoutBtn.addEventListener('click', () => {
+    if (cart.length === 0) {
+      alert('Keranjang masih kosong nih!');
+      return;
+    }
 
-  if (!customerName) {
-    alert('Isi nama kamu dulu ya sebelum lanjut pembayaran!');
-    return;
-  }
+    const customerName = getBuyerInput('buyer-name') || getBuyerInput('buyerName');
+    const customerWaRaw = getBuyerInput('buyer-wa') || getBuyerInput('buyerWa');
+    const customerWa = normalizeWaNumber(customerWaRaw);
+    const customerX = formatXUsername(getBuyerInput('buyer-x') || getBuyerInput('buyerX'));
 
-  if (customerWa.length < 10) {
-    alert('Isi nomor WA yang valid dulu ya (contoh: 08xxxxxxxxxx)!');
-    return;
-  }
+    if (!customerName) {
+      alert('Isi nama kamu dulu ya sebelum lanjut pembayaran!');
+      return;
+    }
 
-  const paidConfirmEl = document.getElementById('paid-confirm');
-  if (paidConfirmEl && !paidConfirmEl.checked) {
-    alert('Centang dulu kalau kamu sudah scan & bayar QRIS ya!');
-    return;
-  }
+    if (customerWa.length < 10) {
+      alert('Isi nomor WA yang valid dulu ya (contoh: 08xxxxxxxxxx)!');
+      return;
+    }
 
-  const now = new Date();
-  const dd = String(now.getDate()).padStart(2, '0');
-  const mm = String(now.getMonth() + 1).padStart(2, '0');
-  const yyyy = now.getFullYear();
-  const days = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
-  const tanggalStr = `${dd}/${mm}/${yyyy} ${days[now.getDay()]}`;
+    const paidConfirmEl = document.getElementById('paid-confirm');
+    if (paidConfirmEl && !paidConfirmEl.checked) {
+      alert('Centang dulu kalau kamu sudah scan & bayar QRIS ya!');
+      return;
+    }
 
-  const apps = cart.map((item) => item.name).join(', ');
-  const durations = cart.map((item) => `${item.name}: ${item.detail}`).join(' | ');
-  const total = cart.reduce((sum, item) => sum + item.price, 0);
+    const now = new Date();
+    const dd = String(now.getDate()).padStart(2, '0');
+    const mm = String(now.getMonth() + 1).padStart(2, '0');
+    const yyyy = now.getFullYear();
+    const days = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+    const tanggalStr = `${dd}/${mm}/${yyyy} ${days[now.getDay()]}`;
 
-  const message = [
-    'છㅤ ..   𝐏𝐀𝐘𝐌𝐄𝐍𝐓 𝐁𝐈𝐋𝐋𝐒    ♡     𓏽',
-    '𓎮 kak ! aku udah jajan lewat web nih !  ★',
-    '',
-    '𓄲 🌸 little fairy is ready to pack your order  𓎮  ★ jangan lupa untuk send bukti pembayaran yaa ! 🎀 ᰢ ᪤ 🐰',
-    '════════════════════════════════',
-    `ㅤ${tanggalStr}`,
-    '',
-    ` ⁞  ෆ  ⏤◞  nama     ㅤㅤ : ㅤ${customerName}`,
-    ` ⁞  ෆ  ⏤◞  nomor waㅤ  : ㅤ${customerWa}`,
-    ` ⁞  ෆ  ⏤◞  username X  : ㅤ${customerX}`,
-    ` ⁞  ෆ  ⏤◞  aplikasi  ㅤㅤ : ㅤ${apps}`,
-    ` ⁞  ෆ  ⏤◞  durasi   ㅤㅤ  : ㅤ${durations}`,
-    ' ⁞  ෆ  ⏤◞  method    ㅤ  : ㅤQRIS',
-    ` ⁞  ෆ  ⏤◞  total   ㅤ  ㅤ   : ㅤ${formatRupiah(total)}`,
-    '——————————————————————————————————————',
-    "ⓘ ݃  💌  don't forget to send proof of payment ⬫ യ 🍧 ✩ thank you for shopping ♡︬ ⸝⸝  🍓 💬",
-    '',
-    'ㅤ   ── ✧ with love, canbyy  ──'
-  ].join('\n');
+    const apps = cart.map((item) => item.name).join(', ');
+    const durations = cart.map((item) => `${item.name}: ${item.detail}`).join(' | ');
+    const total = cart.reduce((sum, item) => sum + Number(item.price || 0), 0);
 
-  const waUrl = `https://api.whatsapp.com/send?phone=${ADMIN_WA}&text=${encodeURIComponent(message)}`;
+    const message = [
+      'છㅤ ..   𝐏𝐀𝐘𝐌𝐄𝐍𝐓 𝐁𝐈𝐋𝐋𝐒    ♡     𓏽',
+      '𓎮 kak ! aku udah jajan lewat web nih !  ★',
+      '',
+      '𓄲 🌸 little fairy is ready to pack your order  𓎮  ★ jangan lupa untuk send bukti pembayaran yaa ! 🎀 ᰢ ᪤ 🐰',
+      '════════════════════════════════',
+      `ㅤ${tanggalStr}`,
+      '',
+      ` ⁞  ෆ  ⏤◞  nama     ㅤㅤ : ㅤ${customerName}`,
+      ` ⁞  ෆ  ⏤◞  nomor waㅤ  : ㅤ${customerWa}`,
+      ` ⁞  ෆ  ⏤◞  username X  : ㅤ${customerX}`,
+      ` ⁞  ෆ  ⏤◞  aplikasi  ㅤㅤ : ㅤ${apps}`,
+      ` ⁞  ෆ  ⏤◞  durasi   ㅤㅤ  : ㅤ${durations}`,
+      ' ⁞  ෆ  ⏤◞  method    ㅤ  : ㅤQRIS',
+      ` ⁞  ෆ  ⏤◞  total   ㅤ  ㅤ   : ㅤ${formatRupiah(total)}`,
+      '——————————————————————————————————————',
+      "ⓘ ݃  💌  don't forget to send proof of payment ⬫ യ 🍧 ✩ thank you for shopping ♡︬ ⸝⸝  🍓 💬",
+      '',
+      'ㅤ   ── ✧ with love, canbyy  ──'
+    ].join('\n');
 
-  try {
-    fetch(NOTIFY_ORDER_URL, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        apikey: SUPABASE_PUBLISHABLE_KEY,
-        Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`,
-      },
-      body: JSON.stringify({
-        items: apps,
-        durations,
-        payment_method: 'QRIS',
-        total_amount: total,
-        customer_name: customerName,
-        customer_wa: customerWa,
-        customer_x: customerX,
-        bill_text: message,
-      }),
-      keepalive: true,
-    }).catch(() => {});
-  } catch (_) {}
+    const waUrl = `https://api.whatsapp.com/send?phone=${ADMIN_WA}&text=${encodeURIComponent(message)}`;
 
-  renderWaFallback(waUrl);
+    try {
+      fetch(NOTIFY_ORDER_URL, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          apikey: SUPABASE_PUBLISHABLE_KEY,
+          Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`,
+        },
+        body: JSON.stringify({
+          items: apps,
+          durations,
+          payment_method: 'QRIS',
+          total_amount: total,
+          customer_name: customerName,
+          customer_wa: customerWa,
+          customer_x: customerX,
+          bill_text: message,
+        }),
+        keepalive: true,
+      }).catch(() => {});
+    } catch (_) {}
 
-  const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-  if (isMobile) {
-    window.location.href = waUrl;
-    return;
-  }
+    renderWaFallback(waUrl);
 
-  const popup = window.open(waUrl, '_blank', 'noopener,noreferrer');
-  if (!popup) {
-    window.location.href = waUrl;
-  }
-});
+    const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+    if (isMobile) {
+      window.location.href = waUrl;
+      return;
+    }
+
+    const popup = window.open(waUrl, '_blank', 'noopener,noreferrer');
+    if (!popup) {
+      window.location.href = waUrl;
+    }
+  });
+}
 
 renderCatalog();
+updateCartUI();
