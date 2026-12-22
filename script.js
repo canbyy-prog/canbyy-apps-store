@@ -673,7 +673,7 @@ function renderCatalog() {
     const labelCat = activeCategory === 'all' ? 'semua etalase' : activeCategory;
     catalogMetaEl.textContent =
       visibleCount > 0
-        ? `Lagi mejeng ${visibleCount} apps di ${labelCat} ✨`
+        ? `Lagi ready ${visibleCount} apps di ${labelCat} ✨`
         : `Yah, belum nemu yang cocok buat "${query || labelCat}" 🥺`;
   }
 }
