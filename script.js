@@ -418,4 +418,67 @@ checkoutBtn.addEventListener('click', () => {
   const days = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
   const tanggalStr = `${dd}/${mm}/${yyyy} ${days[now.getDay()]}`;
 
-  const apps = cart.map
+  const apps = cart.map((item) => item.name).join(', ');
+  const durations = cart.map((item) => `${item.name}: ${item.detail}`).join(' | ');
+  const total = cart.reduce((sum, item) => sum + item.price, 0);
+
+  const message = [
+    'છㅤ ..   𝐏𝐀𝐘𝐌𝐄𝐍𝐓 𝐁𝐈𝐋𝐋𝐒    ♡     𓏽',
+    '𓎮 kak ! aku udah jajan lewat web nih !  ★',
+    '',
+    '𓄲 🌸 little fairy is ready to pack your order  𓎮  ★ jangan lupa untuk send bukti pembayaran yaa ! 🎀 ᰢ ᪤ 🐰',
+    '════════════════════════════════',
+    `ㅤ${tanggalStr}`,
+    '',
+    ` ⁞  ෆ  ⏤◞  nama     ㅤㅤ : ㅤ${customerName}`,
+    ` ⁞  ෆ  ⏤◞  nomor waㅤ  : ㅤ${customerWa}`,
+    ` ⁞  ෆ  ⏤◞  username X  : ㅤ${customerX}`,
+    ` ⁞  ෆ  ⏤◞  aplikasi  ㅤㅤ : ㅤ${apps}`,
+    ` ⁞  ෆ  ⏤◞  durasi   ㅤㅤ  : ㅤ${durations}`,
+    ' ⁞  ෆ  ⏤◞  method    ㅤ  : ㅤQRIS',
+    ` ⁞  ෆ  ⏤◞  total   ㅤ  ㅤ   : ㅤ${formatRupiah(total)}`,
+    '——————————————————————————————————————',
+    "ⓘ ݃  💌  don't forget to send proof of payment ⬫ യ 🍧 ✩ thank you for shopping ♡︬ ⸝⸝  🍓 💬",
+    '',
+    'ㅤ   ── ✧ with love, canbyy  ──'
+  ].join('\n');
+
+  const waUrl = `https://api.whatsapp.com/send?phone=${ADMIN_WA}&text=${encodeURIComponent(message)}`;
+
+  try {
+    fetch(NOTIFY_ORDER_URL, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        apikey: SUPABASE_PUBLISHABLE_KEY,
+        Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`,
+      },
+      body: JSON.stringify({
+        items: apps,
+        durations,
+        payment_method: 'QRIS',
+        total_amount: total,
+        customer_name: customerName,
+        customer_wa: customerWa,
+        customer_x: customerX,
+        bill_text: message,
+      }),
+      keepalive: true,
+    }).catch(() => {});
+  } catch (_) {}
+
+  renderWaFallback(waUrl);
+
+  const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+  if (isMobile) {
+    window.location.href = waUrl;
+    return;
+  }
+
+  const popup = window.open(waUrl, '_blank', 'noopener,noreferrer');
+  if (!popup) {
+    window.location.href = waUrl;
+  }
+});
+
+renderCatalog();
