@@ -9,6 +9,8 @@
   --accent: #db2777;
   --accent-dark: #9d174d;
   --shadow: 0 10px 28px rgba(219, 39, 119, 0.08);
+  --font-display: "Fredoka", "Nunito", "Quicksand", sans-serif;
+  --font-body: "Nunito", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
 }
 
 * {
@@ -19,7 +21,7 @@ html,
 body {
   margin: 0;
   padding: 0;
-  font-family: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: var(--font-body);
   font-size: 14px;
   line-height: 1.5;
   background: var(--bg-pink);
@@ -72,9 +74,10 @@ header h2 {
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  font-family: var(--font-display);
   font-size: clamp(22px, 3vw, 30px);
-  font-weight: 800;
-  letter-spacing: -0.025em;
+  font-weight: 700;
+  letter-spacing: -0.015em;
   line-height: 1.2;
   background: linear-gradient(90deg, #9d174d, #db2777);
   -webkit-background-clip: text;
@@ -88,9 +91,9 @@ header h2 {
   border: 1.5px solid #f472b6;
   border-radius: 999px;
   padding: 10px 16px;
-  font-family: inherit;
+  font-family: var(--font-display);
   font-size: 13px;
-  font-weight: 800;
+  font-weight: 700;
   box-shadow: 0 6px 18px rgba(219, 39, 119, 0.14);
   cursor: pointer;
   white-space: nowrap;
@@ -114,8 +117,9 @@ header h2 {
   border-radius: 999px;
   background: #ffffff;
   border: 1px dashed #f472b6;
+  font-family: var(--font-display);
   font-size: 12.5px;
-  font-weight: 700;
+  font-weight: 600;
   color: #831843;
 }
 
@@ -128,6 +132,12 @@ header h2 {
   padding: 22px 24px;
   margin-bottom: 18px;
   box-shadow: 0 12px 28px rgba(219, 39, 119, 0.08);
+}
+
+.hero h2,
+.hero-card h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
 }
 
 .toolbar,
@@ -148,7 +158,7 @@ header h2 {
   border: 1.5px solid var(--border-pink);
   background: var(--surface);
   color: var(--text-main);
-  font-family: inherit;
+  font-family: var(--font-body);
   font-size: 14px;
   line-height: 1.4;
   outline: none;
@@ -175,9 +185,9 @@ header h2 {
   border: 1.5px solid #f5c2dc;
   background: #ffffff;
   color: #9d174d;
-  font-family: inherit;
+  font-family: var(--font-display);
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
   box-shadow: 0 4px 12px rgba(219, 39, 119, 0.06);
   transition: background-color 0.15s ease, color 0.15s ease;
@@ -195,7 +205,7 @@ header h2 {
 .catalog-meta,
 #catalog-meta {
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--text-muted);
   margin-bottom: 14px;
 }
@@ -247,8 +257,9 @@ header h2 {
 
 .card-title h3 {
   margin: 0;
+  font-family: var(--font-display);
   font-size: 17px;
-  font-weight: 800;
+  font-weight: 700;
   color: var(--text-main);
 }
 
@@ -269,8 +280,9 @@ header h2 {
   align-items: center;
   padding: 4px 10px;
   border-radius: 999px;
+  font-family: var(--font-display);
   font-size: 11px;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .badge-sold {
@@ -309,9 +321,9 @@ header h2 {
   border: 1px solid var(--border-pink);
   background: var(--surface-soft);
   color: var(--accent-dark);
-  font-family: inherit;
+  font-family: var(--font-display);
   font-size: 11.5px;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
 }
 
@@ -328,9 +340,9 @@ header h2 {
   border: 1px solid var(--border-pink);
   background: var(--surface);
   color: var(--text-main);
-  font-family: inherit;
+  font-family: var(--font-body);
   font-size: 12.5px;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .card-foot {
@@ -349,8 +361,9 @@ header h2 {
 }
 
 .price-value {
+  font-family: var(--font-display);
   font-size: 16.5px;
-  font-weight: 800;
+  font-weight: 700;
   color: var(--accent-dark);
   font-variant-numeric: tabular-nums;
 }
@@ -364,7 +377,7 @@ header h2 {
   border: none;
   background: var(--accent);
   color: #ffffff;
-  font-family: inherit;
+  font-family: var(--font-display);
   font-size: 14px;
   font-weight: 700;
   cursor: pointer;
@@ -452,7 +465,7 @@ header h2 {
   border: 1px solid var(--border-pink);
   background: var(--surface);
   color: var(--text-main);
-  font-family: inherit;
+  font-family: var(--font-body);
   font-size: 13.5px;
 }
 
@@ -507,8 +520,9 @@ header h2 {
 }
 
 #qris-amount {
+  font-family: var(--font-display);
   font-size: 17px;
-  font-weight: 800;
+  font-weight: 700;
   color: var(--accent-dark);
 }
 
@@ -545,9 +559,58 @@ header h2 {
   background: var(--surface);
   border: 1px solid var(--border-pink);
   color: var(--accent-dark);
+  font-family: var(--font-display);
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
   text-decoration: none;
+}
+
+/* Floating contact bubbles (kanan bawah) */
+#floating-contact {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  z-index: 900;
+}
+
+.float-bubble {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-family: var(--font-display);
+  font-size: 12.5px;
+  font-weight: 700;
+  box-shadow: 0 8px 22px rgba(219, 39, 119, 0.2);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.float-bubble:hover {
+  transform: rotate(-1.5deg) translateY(-2px);
+  box-shadow: 0 12px 26px rgba(219, 39, 119, 0.28);
+}
+
+.bubble-x {
+  background: #ffffff;
+  color: #9d174d;
+  border: 1.5px solid #f472b6;
+}
+
+.bubble-wa {
+  background: linear-gradient(135deg, #ec4899, #db2777);
+  color: #ffffff;
+  border: 1.5px solid #db2777;
+}
+
+.bubble-icon {
+  font-size: 14px;
+  line-height: 1;
 }
 
 @media (max-width: 600px) {
@@ -585,55 +648,7 @@ header h2 {
     padding: 8px 11px;
     font-size: 12px;
   }
-}
-/* Floating contact bubbles (kanan bawah) */
-#floating-contact {
-  position: fixed;
-  right: 18px;
-  bottom: 18px;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 8px;
-  z-index: 900;
-}
 
-.float-bubble {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 9px 14px;
-  border-radius: 999px;
-  text-decoration: none;
-  font-size: 12.5px;
-  font-weight: 800;
-  box-shadow: 0 8px 22px rgba(219, 39, 119, 0.2);
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
-}
-
-.float-bubble:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 12px 26px rgba(219, 39, 119, 0.28);
-}
-
-.bubble-x {
-  background: #ffffff;
-  color: #9d174d;
-  border: 1.5px solid #f472b6;
-}
-
-.bubble-wa {
-  background: linear-gradient(135deg, #ec4899, #db2777);
-  color: #ffffff;
-  border: 1.5px solid #db2777;
-}
-
-.bubble-icon {
-  font-size: 14px;
-  line-height: 1;
-}
-
-@media (max-width: 600px) {
   #floating-contact {
     right: 12px;
     bottom: 12px;
