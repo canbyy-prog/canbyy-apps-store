@@ -843,3 +843,26 @@ syncOptionalXInput();
 renderCatalog();
 updateCartUI();
 renderPaymentFooter();
+function renderFloatingBubbles() {
+  if (document.getElementById('floating-contact')) return;
+
+  const wrap = document.createElement('div');
+  wrap.id = 'floating-contact';
+  wrap.innerHTML = `
+    <a class="float-bubble bubble-x" href="https://x.com/raihning" target="_blank" rel="noopener noreferrer" aria-label="X @raihning">
+      <span class="bubble-icon">𝕏</span>
+      <span class="bubble-label">@raihning</span>
+    </a>
+    <a class="float-bubble bubble-x" href="https://x.com/trafftc" target="_blank" rel="noopener noreferrer" aria-label="X @trafftc">
+      <span class="bubble-icon">𝕏</span>
+      <span class="bubble-label">@trafftc</span>
+    </a>
+    <a class="float-bubble bubble-wa" href="https://wa.me/${ADMIN_WA}" target="_blank" rel="noopener noreferrer" aria-label="Chat WhatsApp">
+      <span class="bubble-icon">💬</span>
+      <span class="bubble-label">Chat WA</span>
+    </a>
+  `;
+  document.body.appendChild(wrap);
+}
+
+renderFloatingBubbles();
