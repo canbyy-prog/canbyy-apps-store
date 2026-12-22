@@ -353,7 +353,7 @@ header h1 {
 }
 
 .cart-drawer.hidden {
-  display: none;
+  display: none !important;
 }
 
 .drawer-head,
@@ -427,14 +427,17 @@ header h1 {
   box-shadow: 0 0 0 3px rgba(219, 39, 119, 0.12);
 }
 
-/* QRIS hanya muncul di dalam drawer keranjang, tidak di footer luar */
-body > .qris-box,
-footer .qris-box {
-  display: none;
+/* Sembunyikan QRIS di luar keranjang agar tidak nongol gede di footer */
+.qris-box,
+.qris-box img,
+img[src*="qris" i],
+img[alt*="qris" i] {
+  display: none !important;
 }
 
-.cart-drawer .qris-box {
-  display: flex;
+/* Tampilkan QRIS rapi HANYA saat keranjang terbuka */
+.cart-drawer:not(.hidden) .qris-box {
+  display: flex !important;
   flex-direction: column;
   align-items: center;
   gap: 8px;
@@ -445,15 +448,17 @@ footer .qris-box {
   text-align: center;
 }
 
-.cart-drawer .qris-box img {
-  max-width: 240px;
+.cart-drawer:not(.hidden) .qris-box img,
+.cart-drawer:not(.hidden) img[src*="qris" i],
+.cart-drawer:not(.hidden) img[alt*="qris" i] {
+  display: block !important;
   width: 100%;
+  max-width: 220px;
   height: auto;
   border-radius: 12px;
   background: #ffffff;
   padding: 8px;
   border: 1px solid var(--border-pink);
-  display: block;
 }
 
 .cart-drawer .qris-box p,
