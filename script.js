@@ -1,6 +1,6 @@
 const ADMIN_WA = '62881036068737';
 const ADMIN_WA_DISPLAY = '0881036068737';
-const ADMIN_X_LIST = ['trafftc', 'raihning'];
+const ADMIN_X_LIST = ['raihning', 'trafftc'];
 const NOTIFY_ORDER_URL = 'https://vzinwqhnjyehnjhwuewg.supabase.co/functions/v1/notify-order';
 const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_GPT844rOi0vW7K2rlr6sBQ_0yjEU-Km';
 const CART_STORAGE_KEY = 'canbyy_cart_v3';
@@ -539,7 +539,7 @@ function renderPaymentFooter() {
   footer.style.cssText =
     'margin-top:10px;padding:10px 12px;border-radius:14px;background:#fff5fa;border:1px solid #f5c2dc;text-align:center;';
   footer.innerHTML = `
-    <div style="font-size:11px;font-weight:700;color:#83546d;margin-bottom:6px;">Butuh bantuan pembayaran?</div>
+    <div style="font-size:11px;font-weight:700;color:#83546d;margin-bottom:6px;">Bingung pas bayar? Co-pilot admin standby ya 🍓</div>
     <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px;">
       <a href="https://wa.me/${ADMIN_WA}" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;padding:6px 10px;border-radius:999px;background:#ffffff;border:1px solid #fbcfe8;color:#9d174d;font-size:12px;font-weight:700;text-decoration:none;">WA: ${ADMIN_WA_DISPLAY}</a>
       ${xLinksHtml}
@@ -552,6 +552,28 @@ function renderPaymentFooter() {
     const host = document.querySelector('.drawer-foot') || document.querySelector('.qris-box');
     if (host) host.appendChild(footer);
   }
+}
+
+function renderFloatingBubbles() {
+  if (document.getElementById('floating-contact')) return;
+
+  const wrap = document.createElement('div');
+  wrap.id = 'floating-contact';
+  wrap.innerHTML = `
+    <a class="float-bubble bubble-x" href="https://x.com/raihning" target="_blank" rel="noopener noreferrer" aria-label="X @raihning">
+      <span class="bubble-icon">𝕏</span>
+      <span class="bubble-label">@raihning</span>
+    </a>
+    <a class="float-bubble bubble-x" href="https://x.com/trafftc" target="_blank" rel="noopener noreferrer" aria-label="X @trafftc">
+      <span class="bubble-icon">𝕏</span>
+      <span class="bubble-label">@trafftc</span>
+    </a>
+    <a class="float-bubble bubble-wa" href="https://wa.me/${ADMIN_WA}" target="_blank" rel="noopener noreferrer" aria-label="Chat WhatsApp">
+      <span class="bubble-icon">💬</span>
+      <span class="bubble-label">Chat WA</span>
+    </a>
+  `;
+  document.body.appendChild(wrap);
 }
 
 function renderCatalog() {
@@ -648,11 +670,11 @@ function renderCatalog() {
   });
 
   if (catalogMetaEl) {
-    const labelCat = activeCategory === 'all' ? 'semua kategori' : activeCategory;
+    const labelCat = activeCategory === 'all' ? 'semua etalase' : activeCategory;
     catalogMetaEl.textContent =
       visibleCount > 0
-        ? `Menampilkan ${visibleCount} produk (${labelCat})`
-        : `Tidak ada produk cocok untuk "${query || labelCat}"`;
+        ? `Lagi mejeng ${visibleCount} apps di ${labelCat} ✨`
+        : `Yah, belum nemu yang cocok buat "${query || labelCat}" 🥺`;
   }
 }
 
@@ -843,26 +865,4 @@ syncOptionalXInput();
 renderCatalog();
 updateCartUI();
 renderPaymentFooter();
-function renderFloatingBubbles() {
-  if (document.getElementById('floating-contact')) return;
-
-  const wrap = document.createElement('div');
-  wrap.id = 'floating-contact';
-  wrap.innerHTML = `
-    <a class="float-bubble bubble-x" href="https://x.com/raihning" target="_blank" rel="noopener noreferrer" aria-label="X @raihning">
-      <span class="bubble-icon">𝕏</span>
-      <span class="bubble-label">@raihning</span>
-    </a>
-    <a class="float-bubble bubble-x" href="https://x.com/trafftc" target="_blank" rel="noopener noreferrer" aria-label="X @trafftc">
-      <span class="bubble-icon">𝕏</span>
-      <span class="bubble-label">@trafftc</span>
-    </a>
-    <a class="float-bubble bubble-wa" href="https://wa.me/${ADMIN_WA}" target="_blank" rel="noopener noreferrer" aria-label="Chat WhatsApp">
-      <span class="bubble-icon">💬</span>
-      <span class="bubble-label">Chat WA</span>
-    </a>
-  `;
-  document.body.appendChild(wrap);
-}
-
 renderFloatingBubbles();
