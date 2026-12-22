@@ -308,6 +308,27 @@ function getBuyerInput(id) {
   return el ? el.value.trim() : '';
 }
 
+function copyTextFallback(text) {
+  if (navigator.clipboard && window.isSecureContext) {
+    return navigator.clipboard.writeText(text).then(() => true).catch(() => false);
+  }
+  return new Promise((resolve) => {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      resolve(ok);
+    } catch (_) {
+      resolve(false);
+    }
+  });
+}
+
 function renderWaFallback(waUrl) {
   let box = document.getElementById('wa-fallback-box');
   if (!box && checkoutBtn && checkoutBtn.parentElement) {
@@ -337,17 +358,28 @@ function renderPaymentFooter() {
     <div style="font-size:11px;font-weight:700;color:#83546d;margin-bottom:6px;">Butuh bantuan pembayaran?</div>
     <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px;">
       <a href="https://wa.me/${ADMIN_WA}" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;padding:6px 10px;border-radius:999px;background:#ffffff;border:1px solid #fbcfe8;color:#9d174d;font-size:12px;font-weight:700;text-decoration:none;">WA: ${waDisplay}</a>
+      <button type="button" id="copy-admin-wa" style="display:inline-flex;align-items:center;padding:6px 10px;border-radius:999px;background:#fce7f3;border:1px solid #f472b6;color:#9d174d;font-size:12px;font-weight:700;cursor:pointer;">Salin WA</button>
       <a href="https://x.com/${xClean}" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;padding:6px 10px;border-radius:999px;background:#ffffff;border:1px solid #fbcfe8;color:#9d174d;font-size:12px;font-weight:700;text-decoration:none;">X: @${xClean}</a>
     </div>
   `;
 
   if (checkoutBtn) {
     checkoutBtn.insertAdjacentElement('afterend', footer);
-    return;
+  } else {
+    const host = document.querySelector('.drawer-foot') || document.querySelector('.qris-box');
+    if (host) host.appendChild(footer);
   }
 
-  const host = document.querySelector('.drawer-foot') || document.querySelector('.qris-box');
-  if (host) host.appendChild(footer);
+  const copyBtn = document.getElementById('copy-admin-wa');
+  if (copyBtn) {
+    copyBtn.addEventListener('click', async () => {
+      const ok = await copyTextFallback(ADMIN_WA);
+      copyBtn.textContent = ok ? 'Tersalin!' : ADMIN_WA;
+      setTimeout(() => {
+        copyBtn.textContent = 'Salin WA';
+      }, 1800);
+    });
+  }
 }
 
 function renderCatalog() {
