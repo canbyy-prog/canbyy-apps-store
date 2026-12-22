@@ -8,40 +8,39 @@
 </head>
 <body>
   <header class="topbar">
-    <div class="container topbar-inner">
-      <a href="#" class="brand">
-        <span class="brand-badge">🍓</span>
-        <span>
-          <strong>Canbyy Apps Store</strong>
-          <small>Berry Subscription Shop</small>
-        </span>
-      </a>
-
-      <div class="topbar-actions">
-        <button type="button" id="open-cart" class="btn-cart" aria-label="Buka keranjang">
-          Keranjang <span id="cart-count" class="cart-count">0</span>
-        </button>
+    <div class="brand">
+      <div class="brand-logo" aria-hidden="true">🍓</div>
+      <div>
+        <h1>Canbyy <span>Apps Store</span></h1>
+        <p>Berry Subscription Shop • QRIS Manual</p>
       </div>
     </div>
+
+    <div class="search-wrap">
+      <span class="search-icon" aria-hidden="true">⌕</span>
+      <input
+        type="search"
+        id="search-input"
+        placeholder="Cari Netflix, Canva, Spotify, CapCut..."
+        autocomplete="off"
+      />
+    </div>
+
+    <button type="button" id="open-cart" class="btn-cart" aria-label="Buka keranjang">
+      Keranjang <span id="cart-count" class="cart-badge">0</span>
+    </button>
   </header>
 
-  <main class="container main-content">
+  <main class="container">
+    <p class="contact-strip">
+      Butuh bantuan? WA: <strong>+62 881-0360-68737</strong> • X: <strong>@raihning</strong> &amp; <strong>@rafftc</strong>
+    </p>
+
     <section class="hero">
       <div class="hero-copy">
         <span class="hero-tag">✦ Fast &amp; Cute Catalog</span>
-        <h1>Jajan apps favorit jadi lebih gampang &amp; manis.</h1>
+        <h2>Jajan apps favorit jadi lebih gampang &amp; manis.</h2>
         <p>Pilih paket, durasi, dan cek stok langsung. Pembayaran via QRIS manual lalu konfirmasi otomatis ke WhatsApp.</p>
-
-        <div class="search-wrap">
-          <span class="search-icon" aria-hidden="true">⌕</span>
-          <input
-            type="search"
-            id="search-input"
-            class="search-input"
-            placeholder="Cari Netflix, Canva, Spotify, CapCut..."
-            autocomplete="off"
-          />
-        </div>
 
         <div id="category-filters" class="category-filters" role="group" aria-label="Filter kategori">
           <button type="button" class="cat-chip active" data-category="all">Semua</button>
@@ -65,43 +64,38 @@
         <h2>Katalog Aplikasi</h2>
         <span id="catalog-meta" class="section-meta">Menampilkan semua paket</span>
       </div>
-      <div id="catalog" class="catalog-grid"></div>
+      <div id="catalog" class="grid"></div>
     </section>
   </main>
 
   <aside id="cart-drawer" class="drawer hidden" aria-label="Keranjang dan Pembayaran">
     <div class="drawer-head">
       <h3>Keranjang &amp; Bayar</h3>
-      <button type="button" id="close-cart" class="btn-close" aria-label="Tutup keranjang">✕</button>
+      <button type="button" id="close-cart" aria-label="Tutup keranjang">✕</button>
     </div>
 
-    <div class="drawer-body">
-      <ul id="cart-items" class="cart-items"></ul>
+    <ul id="cart-items" class="cart-list"></ul>
 
-      <div class="qris-box">
-        <div class="qris-head">
-          <span>Scan QRIS (Input Manual)</span>
-          <strong id="qris-amount">Rp 0</strong>
-        </div>
-        <img src="qris.png" alt="Kode QRIS Canbyy Apps Store" class="qris-img" />
-        <p class="qris-note">Masukkan nominal sesuai <strong>Total</strong> di bawah ya. Sambil menunggu Midtrans aktif, cek ulang nominal sebelum bayar.</p>
-      </div>
+    <div class="qris-box">
+      <p class="qris-title">Scan QRIS (Input Manual) — <strong id="qris-amount">Rp 0</strong></p>
+      <img src="qris.png" alt="Kode QRIS Canbyy Apps Store" class="qris-img" />
+      <p class="qris-note">Masukkan nominal sesuai <strong>Total</strong> di bawah ya. Sambil menunggu Midtrans aktif, cek ulang nominal sebelum bayar.</p>
+    </div>
 
-      <div class="buyer-fields">
-        <label for="buyer-name">Nama</label>
-        <input type="text" id="buyer-name" placeholder="Nama panggilanmu" />
+    <div class="buyer-fields">
+      <label for="buyer-name">Nama</label>
+      <input type="text" id="buyer-name" placeholder="Nama panggilanmu" />
 
-        <label for="buyer-wa">Nomor WA</label>
-        <input type="tel" id="buyer-wa" placeholder="08xxxxxxxxxx" />
+      <label for="buyer-wa">Nomor WA</label>
+      <input type="tel" id="buyer-wa" placeholder="08xxxxxxxxxx" />
 
-        <label for="buyer-x">Username X</label>
-        <input type="text" id="buyer-x" placeholder="@username_kamu" />
+      <label for="buyer-x">Username X</label>
+      <input type="text" id="buyer-x" placeholder="@username_kamu" />
 
-        <label class="paid-check">
-          <input type="checkbox" id="paid-confirm" />
-          <span>Aku sudah scan &amp; bayar QRIS sesuai nominal</span>
-        </label>
-      </div>
+      <label class="paid-check">
+        <input type="checkbox" id="paid-confirm" />
+        <span>Aku sudah scan &amp; bayar QRIS sesuai nominal</span>
+      </label>
     </div>
 
     <div class="drawer-foot">
@@ -115,13 +109,22 @@
 
   <div class="floating-help" aria-label="Bantuan Admin">
     <a
-      href="https://x.com/username_x"
+      href="https://x.com/raihning"
       target="_blank"
       rel="noopener noreferrer"
       class="float-btn float-x"
-      title="Chat X Admin"
+      title="Chat X @raihning"
     >
-      𝕏
+      𝕏1
+    </a>
+    <a
+      href="https://x.com/rafftc"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="float-btn float-x"
+      title="Chat X @rafftc"
+    >
+      𝕏2
     </a>
     <a
       href="https://wa.me/62881036068737"
