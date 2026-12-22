@@ -1,4 +1,5 @@
 const ADMIN_WA = '62881036068737';
+const ADMIN_X = 'username_x'; // ganti dengan akun X kamu (tanpa @)
 const NOTIFY_ORDER_URL = 'https://vzinwqhnjyehnjhwuewg.supabase.co/functions/v1/notify-order';
 const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_GPT844rOi0vW7K2rlr6sBQ_0yjEU-Km';
 const CART_STORAGE_KEY = 'canbyy_cart_v1';
@@ -276,6 +277,29 @@ function renderWaFallback(waUrl) {
   box.innerHTML = `<a href="${waUrl}" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:10px 14px;border-radius:12px;background:#db2777;color:#fff;font-weight:700;text-decoration:none;font-size:13px;">Buka WhatsApp Manual</a>`;
 }
 
+function renderPaymentFooter() {
+  const host = document.querySelector('.qris-box') || document.querySelector('.drawer-foot');
+  if (!host || document.getElementById('payment-footer')) return;
+
+  const waDisplay = ADMIN_WA.startsWith('62')
+    ? `+${ADMIN_WA.slice(0, 2)} ${ADMIN_WA.slice(2, 5)}-${ADMIN_WA.slice(5, 9)}-${ADMIN_WA.slice(9)}`
+    : ADMIN_WA;
+  const xClean = String(ADMIN_X || '').replace(/^@+/, '');
+
+  const footer = document.createElement('footer');
+  footer.id = 'payment-footer';
+  footer.style.cssText =
+    'margin-top:12px;padding:10px 12px;border-radius:14px;background:#fff5fa;border:1px solid #f5c2dc;text-align:center;';
+  footer.innerHTML = `
+    <div style="font-size:11px;font-weight:700;color:#83546d;margin-bottom:6px;">Butuh bantuan pembayaran?</div>
+    <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px;">
+      <a href="https://wa.me/${ADMIN_WA}" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;padding:6px 10px;border-radius:999px;background:#ffffff;border:1px solid #fbcfe8;color:#9d174d;font-size:12px;font-weight:700;text-decoration:none;">WA: ${waDisplay}</a>
+      <a href="https://x.com/${xClean}" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;padding:6px 10px;border-radius:999px;background:#ffffff;border:1px solid #fbcfe8;color:#9d174d;font-size:12px;font-weight:700;text-decoration:none;">X: @${xClean}</a>
+    </div>
+  `;
+  host.appendChild(footer);
+}
+
 function renderCatalog() {
   if (!catalogEl) return;
   const query = (searchInput ? searchInput.value : '').trim().toLowerCase();
@@ -405,7 +429,10 @@ if (searchInput) searchInput.addEventListener('input', renderCatalog);
 const openCartBtn = document.getElementById('open-cart');
 const closeCartBtn = document.getElementById('close-cart');
 if (openCartBtn && cartDrawer) {
-  openCartBtn.addEventListener('click', () => cartDrawer.classList.remove('hidden'));
+  openCartBtn.addEventListener('click', () => {
+    cartDrawer.classList.remove('hidden');
+    renderPaymentFooter();
+  });
 }
 if (closeCartBtn && cartDrawer) {
   closeCartBtn.addEventListener('click', () => cartDrawer.classList.add('hidden'));
@@ -512,3 +539,4 @@ if (checkoutBtn) {
 
 renderCatalog();
 updateCartUI();
+renderPaymentFooter();
