@@ -34,24 +34,100 @@ body {
   padding: 24px 18px 72px;
 }
 
+/* Top bar berry coquette */
 .site-header,
 header {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 14px;
-  margin-bottom: 20px;
+  margin-bottom: 18px;
+  background: linear-gradient(135deg, #ffffff 0%, #ffe4f1 55%, #fbcfe8 100%);
+  border: 1.5px solid #f472b6;
+  border-radius: 26px;
+  padding: 18px 20px;
+  box-shadow: 0 14px 34px rgba(219, 39, 119, 0.12);
+  overflow: hidden;
+}
+
+.site-header::before,
+header::before {
+  content: "🍓  🎀  ✨  ♡";
+  position: absolute;
+  top: 8px;
+  right: 16px;
+  font-size: 13px;
+  letter-spacing: 6px;
+  opacity: 0.7;
+  pointer-events: none;
 }
 
 .site-header h1,
-header h1 {
+header h1,
+.site-header h2,
+header h2 {
   margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   font-size: clamp(22px, 3vw, 30px);
   font-weight: 800;
   letter-spacing: -0.025em;
   line-height: 1.2;
-  color: var(--text-main);
+  background: linear-gradient(90deg, #9d174d, #db2777);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+#open-cart {
+  background: #ffffff;
+  color: #9d174d;
+  border: 1.5px solid #f472b6;
+  border-radius: 999px;
+  padding: 10px 16px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  box-shadow: 0 6px 18px rgba(219, 39, 119, 0.14);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+#open-cart:hover {
+  background: #db2777;
+  color: #ffffff;
+}
+
+/* Strip info WA & X */
+.fast-process,
+.berry-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  margin-bottom: 16px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px dashed #f472b6;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #831843;
+}
+
+/* Hero banner */
+.hero,
+.hero-card {
+  background: radial-gradient(circle at top right, #fbcfe8 0%, #fff5fa 52%, #ffffff 100%);
+  border: 1.5px solid #f5c2dc;
+  border-radius: 26px;
+  padding: 22px 24px;
+  margin-bottom: 18px;
+  box-shadow: 0 12px 28px rgba(219, 39, 119, 0.08);
 }
 
 .toolbar,
@@ -68,8 +144,8 @@ header h1 {
 #search-input {
   flex: 1 1 250px;
   padding: 11px 15px;
-  border-radius: 13px;
-  border: 1px solid var(--border-pink);
+  border-radius: 999px;
+  border: 1.5px solid var(--border-pink);
   background: var(--surface);
   color: var(--text-main);
   font-family: inherit;
@@ -89,6 +165,31 @@ header h1 {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
+}
+
+.category-filters .cat-chip,
+#category-filters .cat-chip,
+.cat-chip {
+  padding: 8px 15px;
+  border-radius: 999px;
+  border: 1.5px solid #f5c2dc;
+  background: #ffffff;
+  color: #9d174d;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(219, 39, 119, 0.06);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.category-filters .cat-chip.active,
+#category-filters .cat-chip.active,
+.cat-chip.active {
+  background: linear-gradient(135deg, #ec4899, #db2777);
+  color: #ffffff;
+  border-color: #db2777;
+  box-shadow: 0 6px 16px rgba(219, 39, 119, 0.25);
 }
 
 .catalog-meta,
@@ -287,24 +388,6 @@ header h1 {
   cursor: not-allowed;
 }
 
-.cat-chip {
-  padding: 7px 13px;
-  border-radius: 999px;
-  border: 1px solid var(--border-pink);
-  background: var(--surface);
-  color: var(--accent-dark);
-  font-family: inherit;
-  font-size: 12px;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.cat-chip.active {
-  background: var(--accent);
-  color: #ffffff;
-  border-color: var(--accent);
-}
-
 /* Keranjang & Bayar */
 #cart-drawer,
 .cart-drawer {
@@ -465,20 +548,6 @@ header h1 {
   font-size: 12px;
   font-weight: 700;
   text-decoration: none;
-}
-
-#copy-admin-wa {
-  display: inline-flex;
-  align-items: center;
-  padding: 7px 12px;
-  border-radius: 999px;
-  background: #fce7f3;
-  border: 1px solid var(--border-strong);
-  color: var(--accent-dark);
-  font-family: inherit;
-  font-size: 12px;
-  font-weight: 700;
-  cursor: pointer;
 }
 
 @media (max-width: 600px) {
