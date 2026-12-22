@@ -1,4 +1,6 @@
 const ADMIN_WA = '62881036068737';
+const NOTIFY_ORDER_URL = 'https://vzinwqhnjyehnjhwuewg.supabase.co/functions/v1/notify-order';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_GPT844rOi0vW7K2rlr6sBQ_0yjEU-Km';
 
 const PRODUCTS = [
   {
@@ -224,7 +226,23 @@ const cartTotalEl = document.getElementById('cart-total');
 const qrisAmountEl = document.getElementById('qris-amount');
 
 function formatRupiah(num) {
-  return 'Rp ' + num.toLocaleString('id-ID');
+  return 'Rp ' + Number(num || 0).toLocaleString('id-ID');
+}
+
+function normalizeWaNumber(raw) {
+  const digits = String(raw || '').replace(/\D/g, '');
+  if (digits.startsWith('0')) return '62' + digits.slice(1);
+  return digits;
+}
+
+function formatXUsername(raw) {
+  const clean = String(raw || '').trim().replace(/^@+/, '');
+  return clean ? `@${clean}` : '-';
+}
+
+function getBuyerInput(id) {
+  const el = document.getElementById(id);
+  return el ? el.value.trim() : '';
 }
 
 function renderCatalog() {
@@ -352,13 +370,29 @@ searchInput.addEventListener('input', renderCatalog);
 document.getElementById('open-cart').addEventListener('click', () => cartDrawer.classList.remove('hidden'));
 document.getElementById('close-cart').addEventListener('click', () => cartDrawer.classList.add('hidden'));
 
-document.getElementById('checkout-wa').addEventListener('click', () => {
+document.getElementById('checkout-wa').addEventListener('click', async () => {
   if (cart.length === 0) {
     alert('Keranjang masih kosong nih!');
     return;
   }
 
-  if (!document.getElementById('paid-confirm').checked) {
+  const customerName = getBuyerInput('buyer-name') || getBuyerInput('buyerName');
+  const customerWaRaw = getBuyerInput('buyer-wa') || getBuyerInput('buyerWa');
+  const customerWa = normalizeWaNumber(customerWaRaw);
+  const customerX = formatXUsername(getBuyerInput('buyer-x') || getBuyerInput('buyerX'));
+
+  if (!customerName) {
+    alert('Isi nama kamu dulu ya sebelum lanjut pembayaran!');
+    return;
+  }
+
+  if (customerWa.length < 10) {
+    alert('Isi nomor WA yang valid dulu ya (contoh: 08xxxxxxxxxx)!');
+    return;
+  }
+
+  const paidConfirmEl = document.getElementById('paid-confirm');
+  if (paidConfirmEl && !paidConfirmEl.checked) {
     alert('Centang dulu kalau kamu sudah scan & bayar QRIS ya!');
     return;
   }
@@ -381,6 +415,9 @@ document.getElementById('checkout-wa').addEventListener('click', () => {
     '════════════════════════════════',
     `ㅤ${tanggalStr}`,
     '',
+    ` ⁞  ෆ  ⏤◞  nama     ㅤㅤ : ㅤㅤㅤ[${customerName}]`,
+    ` ⁞  ෆ  ⏤◞  nomor waㅤ  : ㅤㅤㅤ[${customerWa}]`,
+    ` ⁞  ෆ  ⏤◞  username X  : ㅤㅤㅤ[${customerX}]`,
     ` ⁞  ෆ  ⏤◞  aplikasi ㅤㅤ : ㅤㅤㅤ[${apps}]`,
     ` ⁞  ෆ  ⏤◞  durasi   ㅤㅤ  : ㅤㅤㅤ[${durations}]`,
     ' ⁞  ෆ  ⏤◞  method    ㅤ  : ㅤㅤㅤ[QRIS]',
@@ -390,23 +427,30 @@ document.getElementById('checkout-wa').addEventListener('click', () => {
     '',
     'ㅤ   ── ✧ with love, canbyy  ──'
   ].join('\n');
-fetch('https://vzinwqhnjyehnjhwuewg.supabase.co/functions/v1/notify-order', {
+
+  try {
+    await fetch(NOTIFY_ORDER_URL, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        apikey: 'sb_publishable_GPT844rOi0vW7K2rlr6sBQ_0yjEU-Km',
-        Authorization: 'Bearer sb_publishable_GPT844rOi0vW7K2rlr6sBQ_0yjEU-Km',
+        apikey: SUPABASE_PUBLISHABLE_KEY,
+        Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`,
       },
       body: JSON.stringify({
         items: apps,
         durations,
         payment_method: 'QRIS',
         total_amount: total,
+        customer_name: customerName,
+        customer_wa: customerWa,
+        customer_x: customerX,
         bill_text: message,
       }),
       keepalive: true,
-    }).catch(() => {});
-  window.open(`https://wa.me/${ADMIN_WA}?text=${encodeURIComponent(message)}`, '_blank');
+    });
+  } catch (_) {}
+
+  window.open(`https://wa.me/${ADMIN_WA}?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
 });
 
 renderCatalog();
