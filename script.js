@@ -1,5 +1,6 @@
 const ADMIN_WA = '62881036068737';
-const ADMIN_X = 'trafftc';
+const ADMIN_WA_DISPLAY = '0881036068737';
+const ADMIN_X_LIST = ['trafftc', 'raihning'];
 const NOTIFY_ORDER_URL = 'https://vzinwqhnjyehnjhwuewg.supabase.co/functions/v1/notify-order';
 const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_GPT844rOi0vW7K2rlr6sBQ_0yjEU-Km';
 const CART_STORAGE_KEY = 'canbyy_cart_v3';
@@ -477,7 +478,7 @@ function formatRupiah(num) {
 
 function normalizeWaNumber(raw) {
   const digits = String(raw || '').replace(/\D/g, '');
-  if (digits.startsWith('0')) return '62' + digits.slice(1);
+  if (digits.startsWith('62')) return '0' + digits.slice(2);
   return digits;
 }
 
@@ -491,25 +492,23 @@ function getBuyerInput(id) {
   return el ? el.value.trim() : '';
 }
 
-function copyTextFallback(text) {
-  if (navigator.clipboard && window.isSecureContext) {
-    return navigator.clipboard.writeText(text).then(() => true).catch(() => false);
+function syncOptionalXInput() {
+  const xInput = document.getElementById('buyer-x') || document.getElementById('buyerX');
+  if (!xInput) return;
+  xInput.required = false;
+  xInput.removeAttribute('required');
+  if (!xInput.placeholder || !xInput.placeholder.toLowerCase().includes('opsional')) {
+    xInput.placeholder = '@username_kamu (opsional)';
   }
-  return new Promise((resolve) => {
-    try {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      const ok = document.execCommand('copy');
-      document.body.removeChild(ta);
-      resolve(ok);
-    } catch (_) {
-      resolve(false);
+  const label = xInput.closest('label') || document.querySelector(`label[for="${xInput.id}"]`);
+  if (label && !label.textContent.toLowerCase().includes('opsional')) {
+    const textNode = Array.from(label.childNodes).find(
+      (n) => n.nodeType === Node.TEXT_NODE && n.textContent.trim().length > 0
+    );
+    if (textNode) {
+      textNode.textContent = 'Username X (opsional)';
     }
-  });
+  }
 }
 
 function renderWaFallback(waUrl) {
@@ -528,10 +527,12 @@ function renderWaFallback(waUrl) {
 function renderPaymentFooter() {
   if (document.getElementById('payment-footer')) return;
 
-  const waDisplay = ADMIN_WA.startsWith('62')
-    ? `+${ADMIN_WA.slice(0, 2)} ${ADMIN_WA.slice(2, 5)}-${ADMIN_WA.slice(5, 9)}-${ADMIN_WA.slice(9)}`
-    : ADMIN_WA;
-  const xClean = String(ADMIN_X || '').replace(/^@+/, '');
+  const xLinksHtml = ADMIN_X_LIST
+    .map((handle) => {
+      const clean = String(handle || '').replace(/^@+/, '');
+      return `<a href="https://x.com/${clean}" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;padding:6px 10px;border-radius:999px;background:#ffffff;border:1px solid #fbcfe8;color:#9d174d;font-size:12px;font-weight:700;text-decoration:none;">X: @${clean}</a>`;
+    })
+    .join('');
 
   const footer = document.createElement('footer');
   footer.id = 'payment-footer';
@@ -540,9 +541,8 @@ function renderPaymentFooter() {
   footer.innerHTML = `
     <div style="font-size:11px;font-weight:700;color:#83546d;margin-bottom:6px;">Butuh bantuan pembayaran?</div>
     <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px;">
-      <a href="https://wa.me/${ADMIN_WA}" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;padding:6px 10px;border-radius:999px;background:#ffffff;border:1px solid #fbcfe8;color:#9d174d;font-size:12px;font-weight:700;text-decoration:none;">WA: ${waDisplay}</a>
-      <button type="button" id="copy-admin-wa" style="display:inline-flex;align-items:center;padding:6px 10px;border-radius:999px;background:#fce7f3;border:1px solid #f472b6;color:#9d174d;font-size:12px;font-weight:700;cursor:pointer;">Salin WA</button>
-      <a href="https://x.com/${xClean}" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;padding:6px 10px;border-radius:999px;background:#ffffff;border:1px solid #fbcfe8;color:#9d174d;font-size:12px;font-weight:700;text-decoration:none;">X: @${xClean}</a>
+      <a href="https://wa.me/${ADMIN_WA}" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;padding:6px 10px;border-radius:999px;background:#ffffff;border:1px solid #fbcfe8;color:#9d174d;font-size:12px;font-weight:700;text-decoration:none;">WA: ${ADMIN_WA_DISPLAY}</a>
+      ${xLinksHtml}
     </div>
   `;
 
@@ -551,17 +551,6 @@ function renderPaymentFooter() {
   } else {
     const host = document.querySelector('.drawer-foot') || document.querySelector('.qris-box');
     if (host) host.appendChild(footer);
-  }
-
-  const copyBtn = document.getElementById('copy-admin-wa');
-  if (copyBtn) {
-    copyBtn.addEventListener('click', async () => {
-      const ok = await copyTextFallback(ADMIN_WA);
-      copyBtn.textContent = ok ? 'Tersalin!' : ADMIN_WA;
-      setTimeout(() => {
-        copyBtn.textContent = 'Salin WA';
-      }, 1800);
-    });
   }
 }
 
@@ -743,6 +732,7 @@ const closeCartBtn = document.getElementById('close-cart');
 if (openCartBtn && cartDrawer) {
   openCartBtn.addEventListener('click', () => {
     cartDrawer.classList.remove('hidden');
+    syncOptionalXInput();
     renderPaymentFooter();
   });
 }
@@ -849,6 +839,7 @@ if (checkoutBtn) {
   });
 }
 
+syncOptionalXInput();
 renderCatalog();
 updateCartUI();
 renderPaymentFooter();
