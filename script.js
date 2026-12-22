@@ -8,6 +8,10 @@ const PRODUCTS = [
   {
     name: 'Netflix',
     subtitle: 'N3TPL1K • Streaming',
+    category: 'Streaming',
+    rating: '5,0',
+    sold: 371,
+    stock: 12,
     icon: '🎬',
     color: '#ef4444',
     tiers: {
@@ -39,6 +43,10 @@ const PRODUCTS = [
   {
     name: 'HBO Max',
     subtitle: 'HB★ M4X • Streaming',
+    category: 'Streaming',
+    rating: '4,9',
+    sold: 84,
+    stock: 0,
     icon: '📺',
     color: '#8b5cf6',
     tiers: {
@@ -62,6 +70,10 @@ const PRODUCTS = [
   {
     name: 'Amazon Prime',
     subtitle: 'AMZ PR!M3 • Streaming',
+    category: 'Streaming',
+    rating: '4,8',
+    sold: 63,
+    stock: 6,
     icon: '🎞️',
     color: '#3b82f6',
     tiers: {
@@ -78,6 +90,10 @@ const PRODUCTS = [
   {
     name: 'Quillbot',
     subtitle: 'QV!LLB★T • Produktivitas',
+    category: 'Produktivitas',
+    rating: '4,9',
+    sold: 41,
+    stock: 5,
     icon: '✍️',
     color: '#ec4899',
     tiers: {
@@ -87,6 +103,10 @@ const PRODUCTS = [
   {
     name: 'Loklok',
     subtitle: 'L★K LOX • Streaming',
+    category: 'Streaming',
+    rating: '4,9',
+    sold: 118,
+    stock: 4,
     icon: '🍿',
     color: '#f97316',
     tiers: {
@@ -101,6 +121,10 @@ const PRODUCTS = [
   {
     name: 'Viu',
     subtitle: 'P!U • Streaming',
+    category: 'Streaming',
+    rating: '5,0',
+    sold: 225,
+    stock: 9,
     icon: '💛',
     color: '#eab308',
     tiers: {
@@ -125,6 +149,10 @@ const PRODUCTS = [
   {
     name: 'YouTube',
     subtitle: 'YUTUP • Streaming',
+    category: 'Streaming',
+    rating: '5,0',
+    sold: 194,
+    stock: 15,
     icon: '▶️',
     color: '#f43f5e',
     tiers: {
@@ -149,6 +177,10 @@ const PRODUCTS = [
   {
     name: 'Canva',
     subtitle: 'K@NF4 • Desain',
+    category: 'Desain',
+    rating: '5,0',
+    sold: 275,
+    stock: 20,
     icon: '🎨',
     color: '#a855f7',
     tiers: {
@@ -168,6 +200,10 @@ const PRODUCTS = [
   {
     name: 'Spotify',
     subtitle: 'SPOT! • Musik',
+    category: 'Musik',
+    rating: '4,9',
+    sold: 162,
+    stock: 7,
     icon: '🎧',
     color: '#db2777',
     tiers: {
@@ -188,6 +224,10 @@ const PRODUCTS = [
   {
     name: 'CapCut',
     subtitle: 'C4PYUT • Editing',
+    category: 'Editing',
+    rating: '4,9',
+    sold: 208,
+    stock: 3,
     icon: '✂️',
     color: '#111827',
     tiers: {
@@ -217,6 +257,8 @@ const state = PRODUCTS.map((p) => {
   return { tier: firstTier, durationIdx: 0 };
 });
 
+let activeCategory = 'all';
+
 function loadCart() {
   try {
     const raw = localStorage.getItem(CART_STORAGE_KEY);
@@ -236,6 +278,8 @@ function saveCart() {
 let cart = loadCart();
 
 const catalogEl = document.getElementById('catalog');
+const catalogMetaEl = document.getElementById('catalog-meta');
+const categoryFiltersEl = document.getElementById('category-filters');
 const searchInput = document.getElementById('search-input');
 const cartDrawer = document.getElementById('cart-drawer');
 const cartItemsEl = document.getElementById('cart-items');
@@ -311,16 +355,29 @@ function renderCatalog() {
   const query = (searchInput ? searchInput.value : '').trim().toLowerCase();
   catalogEl.innerHTML = '';
 
+  let visibleCount = 0;
+
   PRODUCTS.forEach((product, idx) => {
-    const match =
+    const matchCategory = activeCategory === 'all' || product.category === activeCategory;
+    const matchQuery =
+      !query ||
       product.name.toLowerCase().includes(query) ||
-      product.subtitle.toLowerCase().includes(query);
-    if (!match) return;
+      product.subtitle.toLowerCase().includes(query) ||
+      product.category.toLowerCase().includes(query);
+
+    if (!matchCategory || !matchQuery) return;
+    visibleCount += 1;
 
     const current = state[idx];
     const tierNames = Object.keys(product.tiers);
     const durations = product.tiers[current.tier];
     const selectedDuration = durations[current.durationIdx] || durations[0];
+
+    const isOut = Number(product.stock) <= 0;
+    const stockBadge = isOut
+      ? `<span class="badge badge-out">HABIS</span>`
+      : `<span class="badge badge-stock">Sisa ${product.stock}</span>`;
+    const soldBadge = `<span class="badge badge-sold">★ ${product.rating} • ${product.sold} terjual</span>`;
 
     const pillsHtml = tierNames
       .map(
@@ -351,6 +408,11 @@ function renderCatalog() {
         </div>
       </div>
 
+      <div class="card-badges">
+        ${soldBadge}
+        ${stockBadge}
+      </div>
+
       <div>
         <span class="field-label">Pilih Paket / Tipe:</span>
         <div class="tier-pills">${pillsHtml}</div>
@@ -368,11 +430,21 @@ function renderCatalog() {
           <div class="price-label">Harga</div>
           <div class="price-value">${formatRupiah(selectedDuration.price)}</div>
         </div>
-        <button type="button" class="btn-add" onclick="addToCart(${idx})">+ Tambah</button>
+        <button type="button" class="btn-add" ${isOut ? 'disabled' : ''} onclick="addToCart(${idx})">${
+      isOut ? 'HABIS' : '+ Tambah'
+    }</button>
       </div>
     `;
     catalogEl.appendChild(card);
   });
+
+  if (catalogMetaEl) {
+    const labelCat = activeCategory === 'all' ? 'semua kategori' : activeCategory;
+    catalogMetaEl.textContent =
+      visibleCount > 0
+        ? `Menampilkan ${visibleCount} produk (${labelCat})`
+        : `Tidak ada produk cocok untuk "${query || labelCat}"`;
+  }
 }
 
 function selectTier(productIdx, tierName) {
@@ -388,6 +460,8 @@ function selectDuration(productIdx, durationIdx) {
 
 function addToCart(productIdx) {
   const product = PRODUCTS[productIdx];
+  if (!product || Number(product.stock) <= 0) return;
+
   const current = state[productIdx];
   const duration = product.tiers[current.tier][current.durationIdx];
 
@@ -428,6 +502,18 @@ function updateCartUI() {
   const formatted = formatRupiah(total);
   if (cartTotalEl) cartTotalEl.textContent = formatted;
   if (qrisAmountEl) qrisAmountEl.textContent = formatted;
+}
+
+if (categoryFiltersEl) {
+  categoryFiltersEl.addEventListener('click', (e) => {
+    const btn = e.target.closest('.cat-chip');
+    if (!btn) return;
+    activeCategory = btn.dataset.category || 'all';
+    categoryFiltersEl.querySelectorAll('.cat-chip').forEach((chip) => {
+      chip.classList.toggle('active', chip === btn);
+    });
+    renderCatalog();
+  });
 }
 
 if (searchInput) searchInput.addEventListener('input', renderCatalog);
