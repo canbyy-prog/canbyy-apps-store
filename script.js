@@ -224,6 +224,7 @@ const cartItemsEl = document.getElementById('cart-items');
 const cartCountEl = document.getElementById('cart-count');
 const cartTotalEl = document.getElementById('cart-total');
 const qrisAmountEl = document.getElementById('qris-amount');
+const checkoutBtn = document.getElementById('checkout-wa');
 
 function formatRupiah(num) {
   return 'Rp ' + Number(num || 0).toLocaleString('id-ID');
@@ -243,6 +244,19 @@ function formatXUsername(raw) {
 function getBuyerInput(id) {
   const el = document.getElementById(id);
   return el ? el.value.trim() : '';
+}
+
+function renderWaFallback(waUrl) {
+  let box = document.getElementById('wa-fallback-box');
+  if (!box && checkoutBtn && checkoutBtn.parentElement) {
+    box = document.createElement('div');
+    box.id = 'wa-fallback-box';
+    box.style.marginTop = '10px';
+    box.style.textAlign = 'center';
+    checkoutBtn.parentElement.appendChild(box);
+  }
+  if (!box) return;
+  box.innerHTML = `<a href="${waUrl}" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:10px 14px;border-radius:12px;background:#db2777;color:#fff;font-weight:700;text-decoration:none;font-size:13px;">Buka WhatsApp Manual</a>`;
 }
 
 function renderCatalog() {
@@ -370,7 +384,7 @@ searchInput.addEventListener('input', renderCatalog);
 document.getElementById('open-cart').addEventListener('click', () => cartDrawer.classList.remove('hidden'));
 document.getElementById('close-cart').addEventListener('click', () => cartDrawer.classList.add('hidden'));
 
-document.getElementById('checkout-wa').addEventListener('click', async () => {
+checkoutBtn.addEventListener('click', () => {
   if (cart.length === 0) {
     alert('Keranjang masih kosong nih!');
     return;
@@ -402,34 +416,28 @@ document.getElementById('checkout-wa').addEventListener('click', async () => {
   const mm = String(now.getMonth() + 1).padStart(2, '0');
   const yyyy = now.getFullYear();
   const days = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
-  const tanggalStr = `${dd}/${mm}/${yyyy}ㅤㅤㅤㅤ ㅤㅤ${days[now.getDay()]}`;
+  const tanggalStr = `${dd}/${mm}/${yyyy} ${days[now.getDay()]}`;
 
   const apps = cart.map((item) => item.name).join(', ');
   const durations = cart.map((item) => `${item.name}: ${item.detail}`).join(' | ');
   const total = cart.reduce((sum, item) => sum + item.price, 0);
 
   const message = [
-    'છㅤ ..   𝐏𝐀𝐘𝐌𝐄𝐍𝐓 𝐁𝐈𝐋𝐋𝐒    ♡    𓏽',
-    '  █ ║ ▌│ █│ ║ ▌║││█ ║ ▌║▌║',
-    '𓄲 🌸 ៶៲៸  pay - pay time 👛  little fairy is ready to pack your order  𓎮  ★ jangan lupa untuk double check nominal ᕱ ⑅  thank you ! 🎀 ᰢ ᪤ 🐰',
-    '════════════════════════════════',
-    `ㅤ${tanggalStr}`,
-    '',
-    ` ⁞  ෆ  ⏤◞  nama     ㅤㅤ : ㅤㅤㅤ[${customerName}]`,
-    ` ⁞  ෆ  ⏤◞  nomor waㅤ  : ㅤㅤㅤ[${customerWa}]`,
-    ` ⁞  ෆ  ⏤◞  username X  : ㅤㅤㅤ[${customerX}]`,
-    ` ⁞  ෆ  ⏤◞  aplikasi ㅤㅤ : ㅤㅤㅤ[${apps}]`,
-    ` ⁞  ෆ  ⏤◞  durasi   ㅤㅤ  : ㅤㅤㅤ[${durations}]`,
-    ' ⁞  ෆ  ⏤◞  method    ㅤ  : ㅤㅤㅤ[QRIS]',
-    ` ⁞  ෆ  ⏤◞  total   ㅤ  ㅤ   : ㅤㅤㅤ[${formatRupiah(total)}]`,
-    '——————————————————————————————————————',
-    "ⓘ ݃  💌  don't forget to send proof of payment ⬫ യ 🍧 ✩ thank you for shopping ♡︬ ⸝⸝  🍓 💬",
-    '',
-    'ㅤ   ── ✧ with love, canbyy  ──'
+    'PAYMENT BILLS - CANBYY APPS STORE',
+    `Tanggal: ${tanggalStr}`,
+    `Nama: ${customerName}`,
+    `Nomor WA: ${customerWa}`,
+    `Username X: ${customerX}`,
+    `Aplikasi: ${apps}`,
+    `Durasi: ${durations}`,
+    'Method: QRIS',
+    `Total: ${formatRupiah(total)}`
   ].join('\n');
 
+  const waUrl = `https://api.whatsapp.com/send?phone=${ADMIN_WA}&text=${encodeURIComponent(message)}`;
+
   try {
-    await fetch(NOTIFY_ORDER_URL, {
+    fetch(NOTIFY_ORDER_URL, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -447,10 +455,21 @@ document.getElementById('checkout-wa').addEventListener('click', async () => {
         bill_text: message,
       }),
       keepalive: true,
-    });
+    }).catch(() => {});
   } catch (_) {}
 
-  window.open(`https://wa.me/${ADMIN_WA}?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
+  renderWaFallback(waUrl);
+
+  const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+  if (isMobile) {
+    window.location.href = waUrl;
+    return;
+  }
+
+  const popup = window.open(waUrl, '_blank', 'noopener,noreferrer');
+  if (!popup) {
+    window.location.href = waUrl;
+  }
 });
 
 renderCatalog();
