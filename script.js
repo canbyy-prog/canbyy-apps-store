@@ -1,8 +1,8 @@
 const ADMIN_WA = '62881036068737';
-const ADMIN_X = 'raihning';
+const ADMIN_X = 'trafftc';
 const NOTIFY_ORDER_URL = 'https://vzinwqhnjyehnjhwuewg.supabase.co/functions/v1/notify-order';
 const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_GPT844rOi0vW7K2rlr6sBQ_0yjEU-Km';
-const CART_STORAGE_KEY = 'canbyy_cart_v1';
+const CART_STORAGE_KEY = 'canbyy_cart_v3';
 
 const PRODUCTS = [
   {
@@ -50,11 +50,11 @@ const PRODUCTS = [
     icon: '📺',
     color: '#8b5cf6',
     tiers: {
-      'Sharing Std 3U': [
-        { label: '1 Hari', price: 5000 },
-        { label: '3 Hari', price: 8000 },
-        { label: '7 Hari', price: 14000 },
-        { label: '1 Bulan', price: 23000 }
+      'Sharing Std': [
+        { label: '1 Hari (3U)', price: 5000 },
+        { label: '3 Hari (3U)', price: 8000 },
+        { label: '7 Hari (3U)', price: 14000 },
+        { label: '1 Bulan (3U)', price: 23000 }
       ],
       'Sharing Ult': [
         { label: '1 Hari (8U)', price: 7000 },
@@ -63,8 +63,8 @@ const PRODUCTS = [
         { label: '1 Bulan (8U)', price: 35000 },
         { label: '1 Bulan (6U)', price: 40000 }
       ],
-      'Private Std': [{ label: '1 Bulan', price: 75000 }],
-      'Private Ult': [{ label: '1 Bulan', price: 100000 }]
+      'Private Standart': [{ label: '1 Bulan', price: 75000 }],
+      'Private Ultimate': [{ label: '1 Bulan', price: 100000 }]
     }
   },
   {
@@ -77,13 +77,13 @@ const PRODUCTS = [
     icon: '🎞️',
     color: '#3b82f6',
     tiers: {
-      'Sharing 4U': [
-        { label: '1 Hari', price: 4000 },
-        { label: '3 Hari', price: 7000 },
-        { label: '7 Hari', price: 12000 },
-        { label: '1 Bulan', price: 15000 }
+      'Sharing': [
+        { label: '1 Hari (4U)', price: 4000 },
+        { label: '3 Hari (4U)', price: 7000 },
+        { label: '7 Hari (4U)', price: 12000 },
+        { label: '1 Bulan (4U)', price: 15000 },
+        { label: '1 Bulan (2U)', price: 20000 }
       ],
-      'Sharing 2U': [{ label: '1 Bulan', price: 20000 }],
       'Private': [{ label: '1 Bulan', price: 30000 }]
     }
   },
@@ -110,8 +110,8 @@ const PRODUCTS = [
     icon: '🍿',
     color: '#f97316',
     tiers: {
-      'Basic 4U': [{ label: '1 Bulan', price: 27000 }],
-      'Standard 5U': [
+      'Basic Sharing (4U)': [{ label: '1 Bulan', price: 27000 }],
+      'Standard Sharing (5U)': [
         { label: '7 Hari', price: 15000 },
         { label: '1 Bulan', price: 25000 }
       ],
@@ -130,18 +130,30 @@ const PRODUCTS = [
     tiers: {
       'Private Biasa': [
         { label: '1 Hari', price: 1000 },
+        { label: '2 Hari', price: 2000 },
         { label: '3 Hari', price: 3000 },
+        { label: '4 Hari', price: 3500 },
+        { label: '5 Hari', price: 4000 },
         { label: '7 Hari', price: 6000 },
         { label: '1 Bulan', price: 13000 },
+        { label: '2 Bulan', price: 17000 },
         { label: '3 Bulan', price: 19000 },
+        { label: '4 Bulan', price: 20000 },
+        { label: '5 Bulan', price: 21000 },
+        { label: '6 Bulan', price: 22000 },
         { label: '1 Tahun', price: 30000 }
       ],
       'Private Antilimit': [
         { label: '1 Hari', price: 2000 },
+        { label: '2 Hari', price: 3000 },
         { label: '3 Hari', price: 4000 },
         { label: '7 Hari', price: 8000 },
         { label: '1 Bulan', price: 15000 },
+        { label: '2 Bulan', price: 20000 },
         { label: '3 Bulan', price: 28000 },
+        { label: '4 Bulan', price: 35000 },
+        { label: '5 Bulan', price: 38000 },
+        { label: '6 Bulan', price: 43000 },
         { label: '1 Tahun', price: 55000 }
       ]
     }
@@ -161,7 +173,8 @@ const PRODUCTS = [
         { label: '2 Bulan', price: 15000 },
         { label: '3 Bulan', price: 20000 },
         { label: '4 Bulan', price: 25000 },
-        { label: '6 Bulan', price: 30000 }
+        { label: '6 Bulan', price: 30000 },
+        { label: '1 Bulan (Akun Seller +2K)', price: 10000 }
       ],
       'Indplan': [
         { label: '1 Bulan (No Renew)', price: 20000 },
@@ -170,7 +183,8 @@ const PRODUCTS = [
       'Mixplan': [
         { label: '3 Bulan', price: 30000 },
         { label: '4 Bulan', price: 35000 },
-        { label: '5 Bulan', price: 38000 }
+        { label: '5 Bulan', price: 38000 },
+        { label: '3 Bulan (Acc Seller +2K)', price: 32000 }
       ]
     }
   },
@@ -184,17 +198,60 @@ const PRODUCTS = [
     icon: '🎨',
     color: '#a855f7',
     tiers: {
-      'Member': [
+      'Member (Design +1K)': [
         { label: '1 Hari', price: 2000 },
+        { label: '2 Hari', price: 3000 },
         { label: '3 Hari', price: 4000 },
+        { label: '4 Hari', price: 5000 },
         { label: '7 Hari', price: 6000 }
       ],
-      'Renew': [
+      'Renew (Designer +1K)': [
         { label: '1 Bulan', price: 8000 },
+        { label: '2 Bulan', price: 10000 },
         { label: '3 Bulan', price: 12000 },
+        { label: '4 Bulan', price: 14000 },
+        { label: '5 Bulan', price: 15000 },
         { label: '6 Bulan', price: 20000 },
         { label: '1 Tahun (Gar 6 Bln)', price: 30000 }
       ]
+    }
+  },
+  {
+    name: 'AppMusk',
+    subtitle: 'APPMUSK • iMessage',
+    category: 'Produktivitas',
+    rating: '4,9',
+    sold: 38,
+    available: true,
+    icon: '💌',
+    color: '#f472b6',
+    tiers: {
+      'Via iMess': [
+        { label: '1 Bulan', price: 20000 },
+        { label: '2 Bulan', price: 27000 },
+        { label: '3 Bulan', price: 35000 },
+        { label: '4 Bulan', price: 50000 }
+      ]
+    }
+  },
+  {
+    name: 'WeTV',
+    subtitle: 'W3TIP1 • Streaming',
+    category: 'Streaming',
+    rating: '4,9',
+    sold: 92,
+    available: true,
+    icon: '📡',
+    color: '#ec4899',
+    tiers: {
+      'Sharing': [
+        { label: '1 Hari', price: 3000 },
+        { label: '3 Hari', price: 6000 },
+        { label: '7 Hari', price: 10000 },
+        { label: '1 Bulan', price: 15000 },
+        { label: '1 Bulan (Anti Limit)', price: 25000 }
+      ],
+      'Private': [{ label: '1 Bulan', price: 40000 }]
     }
   },
   {
@@ -209,7 +266,9 @@ const PRODUCTS = [
     tiers: {
       'Famplan': [
         { label: '1 Hari', price: 5000 },
+        { label: '2 Hari', price: 7000 },
         { label: '3 Hari', price: 8000 },
+        { label: '5 Hari', price: 10000 },
         { label: '7 Hari', price: 13000 },
         { label: '1 Bulan (Acc Seller)', price: 25000 },
         { label: '1 Bulan (Acc Cust)', price: 30000 }
@@ -247,6 +306,114 @@ const PRODUCTS = [
         { label: '3 Hari', price: 15000 },
         { label: '7 Hari', price: 20000 },
         { label: '1 Bulan', price: 50000 }
+      ]
+    }
+  },
+  {
+    name: 'Disney+',
+    subtitle: 'D!ZN!+ Hotstar • Streaming',
+    category: 'Streaming',
+    rating: '5,0',
+    sold: 77,
+    available: true,
+    icon: '✨',
+    color: '#1d4ed8',
+    tiers: {
+      'Premium Sharing 6U': [
+        { label: '1 Hari', price: 6000 },
+        { label: '2 Hari', price: 8000 },
+        { label: '3 Hari', price: 9000 },
+        { label: '4 Hari', price: 11000 },
+        { label: '5 Hari', price: 13000 },
+        { label: '6 Hari', price: 16000 },
+        { label: '7 Hari', price: 18000 },
+        { label: '1 Bulan', price: 30000 },
+        { label: '2 Bulan (No Renew)', price: 50000 },
+        { label: '3 Bulan (No Renew)', price: 75000 }
+      ],
+      'Private Plan Standar': [
+        { label: '1 Bulan', price: 47000 }
+      ],
+      'Private Plan Premium': [
+        { label: '1 Bulan', price: 115000 },
+        { label: '2 Bulan (No Renew)', price: 225000 },
+        { label: '3 Bulan (No Renew)', price: 330000 }
+      ]
+    }
+  },
+  {
+    name: 'Vidio',
+    subtitle: 'P!D!O • Streaming',
+    category: 'Streaming',
+    rating: '4,8',
+    sold: 54,
+    available: true,
+    icon: '📽️',
+    color: '#be185d',
+    tiers: {
+      'Sharing 2U': [
+        { label: '7 Hari', price: 18000 },
+        { label: '1 Bulan (All Dev)', price: 35000 },
+        { label: '1 Bulan (Mobile)', price: 30000 }
+      ],
+      'Private': [
+        { label: '1 Bulan (All Dev)', price: 50000 },
+        { label: '1 Bulan (Mobile)', price: 35000 },
+        { label: '1 Bulan (TV)', price: 25000 }
+      ]
+    }
+  },
+  {
+    name: 'iQIYI',
+    subtitle: '!K!Y! • Streaming',
+    category: 'Streaming',
+    rating: '4,9',
+    sold: 69,
+    available: true,
+    icon: '🎭',
+    color: '#db2777',
+    tiers: {
+      'Sharing Standar': [
+        { label: '1 Hari', price: 3000 },
+        { label: '3 Hari', price: 5000 },
+        { label: '7 Hari', price: 8000 },
+        { label: '1 Bulan', price: 15000 }
+      ],
+      'Sharing Premium': [
+        { label: '1 Bulan', price: 17000 },
+        { label: '1 Bulan (Anti Limit)', price: 27000 },
+        { label: '3 Bulan', price: 33000 }
+      ],
+      'Private Standar': [{ label: '1 Bulan', price: 40000 }],
+      'Private Premium': [{ label: '1 Bulan', price: 50000 }]
+    }
+  },
+  {
+    name: 'Claude AI Pro',
+    subtitle: 'CL4UD3 • Produktivitas',
+    category: 'Produktivitas',
+    rating: '5,0',
+    sold: 19,
+    available: true,
+    icon: '🤖',
+    color: '#d97706',
+    tiers: {
+      'Sharing 3U': [
+        { label: '1 Hari', price: 33000 },
+        { label: '3 Hari', price: 48000 },
+        { label: '7 Hari', price: 65000 },
+        { label: '1 Bulan', price: 165000 }
+      ],
+      'Sharing 2U': [
+        { label: '1 Hari', price: 38000 },
+        { label: '3 Hari', price: 63000 },
+        { label: '7 Hari', price: 70000 },
+        { label: '1 Bulan', price: 213000 }
+      ],
+      'Private': [
+        { label: '1 Hari', price: 50000 },
+        { label: '3 Hari', price: 83000 },
+        { label: '7 Hari', price: 165000 }
       ]
     }
   }
@@ -416,7 +583,7 @@ function renderCatalog() {
         (t) =>
           `<button type="button" class="tier-pill ${
             t === current.tier ? 'active' : ''
-          }" onclick="selectTier(${idx}, '${t}')">${t}</button>`
+          }" onclick="selectTier(${idx}, '${t.replace(/'/g, "\\'")}')">${t}</button>`
       )
       .join('');
 
